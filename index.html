@@ -84,7 +84,6 @@
     .slot img { width: 100%; height: 78px; object-fit: cover; border-radius: 6px; margin-top: 6px; background: #e5e7eb; }
     .admin-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 9px 0; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
 
-    /* Embedded QR Share Card */
     .qr-share-box {
       margin-top: 12px;
       background: #f8fafc;
@@ -210,7 +209,7 @@
   </div>
 
   <div class="modal" id="zoomModal"><div class="modal-box"><div class="detail-row" style="margin-bottom:8px;"><strong>Preview</strong><button class="pill-btn" onclick="closeModal('zoomModal')">Close</button></div><img id="zoomImg" style="width:100%;border-radius:8px;" alt="Zoom" /></div></div>
-  <div class="modal" id="loginModal"><div class="modal-box"><h3 style="margin-top:0;">Shopkeeper Admin Login</h3><form id="loginForm" class="stack"><input id="adminPass" type="password" placeholder="Enter admin password" required /><button class="btn-wa" type="submit">Unlock Admin</button></form></div></div>
+  <div class="modal" id="loginModal"><div class="modal-box"><div class="detail-row" style="margin-bottom:8px;"><h3 style="margin:0;">Shopkeeper Admin Login</h3><button class="pill-btn" onclick="closeModal('loginModal')">Close</button></div><form id="loginForm" class="stack"><input id="adminPass" type="password" placeholder="Enter admin password" required /><button class="btn-wa" type="submit">Unlock Admin</button></form></div></div>
 
   <script>
     const params = new URLSearchParams(location.search);
@@ -478,7 +477,6 @@
 
     if (IS_ADMIN_LINK) {
       document.getElementById("adminBtn").style.display = "inline-block";
-      openModal("loginModal");
     }
 
     renderCats(); renderGrid(); updateCartBadges();
