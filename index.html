@@ -3,497 +3,699 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Babu's Restaurant</title>
+  <title>Babu's Restaurant — Catalogue</title>
   <style>
-    :root {
-      --bg: #f4f5f7;
-      --card: #ffffff;
-      --text: #1f242d;
-      --muted: #6b7280;
-      --border: #e5e7eb;
-      --purple: #6d28d9;
-      --green: #16a34a;
-      --green-bg: #dcfce7;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-    }
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: #fff;
-      border-bottom: 1px solid var(--border);
-      padding: 12px 14px;
-    }
-    .top-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-    .brand { font-weight: 700; font-size: 1.05rem; }
-    .top-actions { display: flex; gap: 6px; align-items: center; }
-    .pill-btn {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 5px 10px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .search-wrap { margin-top: 10px; }
-    .search-wrap input {
-      width: 100%;
-      padding: 9px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #f9fafb;
-      font-size: 0.92rem;
-    }
-    .cats {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding: 10px 14px;
-      background: #fff;
-      border-bottom: 1px solid var(--border);
-    }
-    .cat {
-      white-space: nowrap;
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--text);
-      padding: 6px 13px;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .cat.active { background: var(--purple); border-color: var(--purple); color: #fff; }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      padding: 12px;
-      max-width: 900px;
-      margin: 0 auto;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
-      cursor: pointer;
-    }
-    .card img {
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      object-fit: cover;
-      display: block;
-      background: #e5e7eb;
-    }
-    .card-body { padding: 9px 10px 11px; }
-    .badge {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--green);
-      background: var(--green-bg);
-      padding: 2px 7px;
-      border-radius: 999px;
-      margin-bottom: 5px;
-    }
-    .title { font-size: 0.92rem; font-weight: 600; margin: 0 0 3px; }
-    .price { font-size: 0.9rem; font-weight: 700; color: var(--text); }
+    :root{--primary:#9f2089;--bg:#f8f8f8;--card:#fff;--text:#222;--muted:#666;--ok:#15803d;--out:#b91c1c}
+    *{box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif}
+    body{margin:0;background:var(--bg);color:var(--text)}
+    header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #e5e7eb;padding:10px 12px}
+    .top-row{display:flex;gap:8px;align-items:center;justify-content:space-between}
+    .brand{font-weight:800;font-size:1.05rem;color:var(--primary)}
+    .btn{border:0;border-radius:8px;padding:8px 12px;font-weight:600;cursor:pointer}
+    .btn-primary{background:var(--primary);color:#fff}
+    .btn-wa{background:#16a34a;color:#fff;width:100%;padding:11px;font-size:1rem}
+    .btn-share-friend{background:#16a34a;color:#fff}
+    .btn-light{background:#f1f5f9;color:#111}
+    .cart-btn{position:relative}
+    .cart-badge{position:absolute;top:-6px;right:-6px;background:#16a34a;color:#fff;font-size:.7rem;font-weight:800;min-width:18px;height:18px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;padding:0 4px}
+    .search{width:100%;margin-top:8px;padding:10px 12px;border:1px solid #d1d5db;border-radius:8px;font-size:.95rem}
+    .cats{display:flex;gap:6px;overflow-x:auto;padding:10px 12px;background:#fff;border-bottom:1px solid #eee}
+    .chip{white-space:nowrap;padding:6px 12px;border-radius:999px;border:1px solid #ddd;background:#fff;font-size:.85rem;cursor:pointer}
+    .chip.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:12px}
+    @media (min-width:768px){.grid{grid-template-columns:repeat(4,1fr);max-width:1100px;margin:auto}}
+    .card{background:var(--card);border-radius:10px;overflow:hidden;border:1px solid #ececec;display:flex;flex-direction:column;cursor:pointer}
+    .card img{width:100%;height:140px;object-fit:cover;background:#eee;display:block}
+    .card-body{padding:10px;display:flex;flex-direction:column;gap:5px;flex:1}
+    .title{font-weight:700;font-size:.92rem;line-height:1.25}
+    .price{font-weight:800;font-size:1rem}
+    .badge{font-size:.72rem;font-weight:700;display:inline-block;padding:2px 7px;border-radius:6px;width:fit-content}
+    .in{background:#dcfce7;color:var(--ok)}.out{background:#fee2e2;color:var(--out)}
 
-    /* Product Details View */
-    .detail-view { display: none; padding-bottom: 84px; max-width: 680px; margin: 0 auto; }
-    .detail-top {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: #fff;
-      border-bottom: 1px solid var(--border);
-      padding: 12px 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .hero-wrap { position: relative; background: #fff; }
-    .hero-wrap img { width: 100%; max-height: 360px; object-fit: cover; display: block; cursor: zoom-in; }
-    .zoom-tag {
-      position: absolute;
-      right: 10px;
-      bottom: 10px;
-      background: rgba(0,0,0,0.65);
-      color: #fff;
-      font-size: 0.75rem;
-      padding: 4px 9px;
-      border-radius: 6px;
-    }
-    .detail-card { background: #fff; padding: 14px; border-bottom: 1px solid var(--border); }
-    .detail-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .wa-share {
-      border: 1px solid var(--green);
-      color: var(--green);
-      background: #fff;
-      padding: 6px 11px;
-      border-radius: 8px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .more-sec { padding: 14px; }
-    .more-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-    .bottom-bar {
-      position: fixed;
-      left: 0; right: 0; bottom: 0;
-      background: #fff;
-      border-top: 1px solid var(--border);
-      padding: 10px 12px;
-      display: flex;
-      gap: 10px;
-      z-index: 30;
-    }
-    .btn-outline {
-      flex: 1;
-      background: #fff;
-      border: 1px solid var(--border);
-      padding: 11px;
-      border-radius: 8px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .btn-wa {
-      flex: 1;
-      background: var(--green);
-      color: #fff;
-      border: none;
-      padding: 11px;
-      border-radius: 8px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .modal {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.65);
-      display: none; align-items: center; justify-content: center; padding: 14px; z-index: 60;
-    }
-    .modal.open { display: flex; }
-    .modal-box {
-      background: #fff; border-radius: 12px; width: 100%; max-width: 480px;
-      max-height: 88vh; overflow: auto; padding: 14px;
-    }
-    .row-item { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border); }
-    .admin-box { max-width: 680px; margin: 14px auto; background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 14px; display: none; }
-    .stack { display: flex; flex-direction: column; gap: 8px; }
-    .stack input, .stack textarea { padding: 9px 10px; border: 1px solid var(--border); border-radius: 8px; }
+    .modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:14px;z-index:50}
+    .modal.open{display:flex}
+    .sheet{background:#fff;border-radius:14px;width:100%;max-width:540px;max-height:90vh;overflow-y:auto;padding:16px}
+    #detailModal{padding:0;align-items:flex-end}
+    #detailModal .sheet{padding:0;max-width:540px;width:100%;height:94vh;max-height:94vh;border-radius:18px 18px 0 0;background:#f4f5f7;display:flex;flex-direction:column;overflow:hidden}
+    .mp-top{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:#fff;border-bottom:1px solid #eceef2}
+    .mp-icon-btn{border:1px solid #e2e8f0;background:#fff;color:#111827;border-radius:999px;padding:6px 12px;font-size:.85rem;font-weight:600;cursor:pointer}
+    .mp-scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:12px}
+    .mp-gallery{background:#fff;padding-bottom:10px}
+    .main-img-wrap{position:relative;cursor:zoom-in;background:#f3f4f6}
+    .main-img-wrap img{width:100%;height:300px;object-fit:cover;display:block}
+    .zoom-hint{position:absolute;bottom:10px;right:10px;background:rgba(0,0,0,.6);color:#fff;font-size:.72rem;padding:3px 8px;border-radius:6px;pointer-events:none}
+    .mp-dots{display:flex;justify-content:center;gap:6px;margin-top:8px}
+    .mp-dot{width:7px;height:7px;border-radius:999px;background:#cbd5e1;border:0;padding:0;cursor:pointer}
+    .mp-dot.active{width:18px;background:var(--primary)}
+    .thumbs{display:flex;gap:8px;padding:8px 14px 2px;overflow-x:auto}
+    .thumbs img{width:58px;height:58px;object-fit:cover;border-radius:8px;border:2px solid transparent;cursor:pointer;background:#eee;flex-shrink:0}
+    .thumbs img.active{border-color:var(--primary)}
+    .mp-card{background:#fff;padding:14px;margin-bottom:8px}
+    .mp-title{margin:0 0 6px;font-size:1.08rem;font-weight:700;color:#111827}
+    .mp-price-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+    .mp-price-left{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .mp-price{font-size:1.35rem;font-weight:800;color:#111827}
+    .mp-cat{font-size:.78rem;font-weight:600;color:var(--primary);background:#fdf2f8;padding:3px 9px;border-radius:999px}
+    .mp-inline-share{border:1.5px solid #16a34a;background:#f0fdf4;color:#15803d;border-radius:8px;padding:6px 11px;font-size:.82rem;font-weight:700;cursor:pointer;white-space:nowrap}
+    .mp-inline-share:hover{background:#dcfce7}
+    .mp-desc{margin:10px 0 0;font-size:.9rem;line-height:1.5;color:#4b5563}
+    .mp-sec-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+    .mp-sec-title{font-size:.98rem;font-weight:800;color:#111827}
+    .mp-sec-count{font-size:.78rem;color:#6b7280}
+    .related-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+    .rel-card{border:1px solid #eceef2;border-radius:10px;overflow:hidden;background:#fff;cursor:pointer}
+    .rel-card img{width:100%;height:128px;object-fit:cover;display:block;background:#eee}
+    .rel-body{padding:8px}.rel-name{font-size:.84rem;font-weight:600;color:#111827;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rel-price{font-size:.92rem;font-weight:800;margin-top:3px;color:#111827}
+
+    .mp-bottom-bar{position:sticky;bottom:0;z-index:10;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:10px 14px;background:#fff;border-top:1px solid #e5e7eb;box-shadow:0 -4px 14px rgba(0,0,0,.06)}
+    .mp-btn-cart{width:100%;height:46px;border:1.5px solid var(--primary);background:#fff;color:var(--primary);border-radius:10px;padding:0 12px;font-weight:700;font-size:.94rem;cursor:pointer;white-space:nowrap}
+    .mp-btn-wa-order{width:100%;height:46px;border:0;background:#16a34a;color:#fff;border-radius:10px;padding:0 12px;font-weight:700;font-size:.94rem;cursor:pointer;white-space:nowrap}
+    .mp-btn-cart:disabled,.mp-btn-wa-order:disabled{opacity:.5;cursor:not-allowed}
+
+    /* Amazon-style Cart */
+    .cart-summary-box{position:sticky;top:0;z-index:2;background:#fff;padding:10px 0;border-bottom:1px solid #e5e7eb;margin-bottom:10px}
+    .cart-scroll-list{max-height:58vh;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-right:2px}
+    .cart-item-row{display:flex;gap:10px;align-items:flex-start;padding:10px;border:1px solid #e5e7eb;border-radius:10px;background:#fff;margin-bottom:10px}
+    .cart-select-chk{width:18px;height:18px;margin-top:26px;accent-color:var(--primary);cursor:pointer;flex:0 0 auto}
+    .cart-thumb{width:76px;height:76px;object-fit:cover;border-radius:8px;border:1px solid #e5e7eb;flex:0 0 76px;cursor:pointer;background:#f3f4f6}
+    .cart-meta{flex:1;min-width:0}
+    .cart-title{font-weight:700;font-size:.92rem;color:#111827;margin-bottom:2px}
+    .cart-price{font-weight:800;color:var(--primary);font-size:.92rem;margin-bottom:6px}
+    .cart-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+    .cart-del-btn{border:0;background:#fee2e2;color:#b91c1c;border-radius:6px;padding:4px 8px;font-size:.78rem;font-weight:700;cursor:pointer}
+
+    .qty-box{display:flex;align-items:center;gap:6px}.qty-btn{width:28px;height:28px;border-radius:6px;border:1px solid #cbd5e1;background:#fff;font-weight:700;cursor:pointer}
+    .preview-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
+    .preview-box{position:relative}.preview-box img{width:100%;height:64px;object-fit:cover;border-radius:6px;border:1px solid #ddd;display:block}
+    .preview-del{position:absolute;top:2px;right:2px;background:rgba(0,0,0,.7);color:#fff;border:0;border-radius:50%;width:20px;height:20px;font-size:12px;line-height:1;cursor:pointer}
+    input,select,textarea{width:100%;padding:9px;border:1px solid #cbd5e1;border-radius:8px;margin-bottom:8px;font-size:.92rem}
+    .admin-item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px;border:1px solid #e5e7eb;border-radius:8px;margin-bottom:8px}
+    .qr-box{text-align:center;padding:12px}
+    .qr-open-link{display:inline-block;margin:8px 0 10px;padding:10px 16px;background:var(--primary);color:#fff;text-decoration:none;border-radius:8px;font-weight:700}
+    #lightboxModal{background:rgba(0,0,0,.92);z-index:100}#lightboxModal img{max-width:96vw;max-height:85vh;object-fit:contain;border-radius:8px}
+    .lb-close{position:fixed;top:14px;right:14px;background:#fff;color:#111;border:0;border-radius:50%;width:36px;height:36px;font-size:18px;font-weight:700;cursor:pointer;z-index:102}
+    .lb-nav{position:fixed;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.9);color:#111;border:0;border-radius:50%;width:42px;height:42px;font-size:22px;font-weight:700;cursor:pointer;z-index:102}
+    .lb-prev{left:12px}.lb-next{right:12px}
+    .lb-counter{position:fixed;top:18px;left:16px;color:#fff;font-size:.9rem;font-weight:700;background:rgba(0,0,0,.55);padding:5px 10px;border-radius:999px;z-index:102}
+    .lb-thumbs{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:8px;padding:8px 10px;background:rgba(0,0,0,.65);border-radius:12px;max-width:92vw;overflow-x:auto;z-index:102}
+    .lb-thumbs img{width:52px;height:52px;object-fit:cover;border-radius:8px;border:2px solid transparent;cursor:pointer;opacity:.7}.lb-thumbs img.active{border-color:#fff;opacity:1}
   </style>
 </head>
 <body>
-  <div id="catalogView">
-    <header class="topbar">
-      <div class="top-row">
-        <div class="brand" id="shopTitle">Babu's Restaurant</div>
-        <div class="top-actions">
-          <button class="pill-btn" onclick="openCart()">Cart (<span id="cartCount">0</span>)</button>
-          <button class="pill-btn" onclick="openQR()">QR</button>
-          <button class="pill-btn" id="adminBtn" style="display:none;" onclick="toggleAdmin()">Admin</button>
-        </div>
+  <header>
+    <div class="top-row">
+      <div class="brand">Babu's Restaurant</div>
+      <div style="display:flex;gap:6px">
+        <button class="btn btn-light cart-btn" onclick="openCart()">Cart <span id="cartCount" class="cart-badge">0</span></button>
+        <button class="btn btn-light" onclick="openQR()">QR</button>
+        <button id="adminBtn" class="btn btn-primary" style="display:none" onclick="openAdminGate()">Admin</button>
       </div>
-      <div class="search-wrap">
-        <input id="searchInput" type="search" placeholder="Search dishes, biryani, snacks..." />
+    </div>
+    <input id="searchInput" class="search" placeholder="Search dishes, biryani, snacks..." oninput="render()" />
+  </header>
+
+  <div class="cats" id="catsBar"></div>
+  <main class="grid" id="grid"></main>
+
+  <div class="modal" id="detailModal" onclick="if(event.target===this)closeModal('detailModal')"><div class="sheet" id="detailBody"></div></div>
+
+  <div class="modal" id="cartModal" onclick="if(event.target===this)closeModal('cartModal')">
+    <div class="sheet">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <h3 style="margin:0">Your Cart</h3>
+        <button class="btn btn-light" onclick="closeModal('cartModal')">Close</button>
       </div>
-    </header>
-
-    <div class="cats" id="catsBar"></div>
-    <main class="grid" id="grid"></main>
-
-    <section class="admin-box" id="adminPanel">
-      <h3>Admin Panel</h3>
-      <form id="addForm" class="stack">
-        <input id="pName" placeholder="Dish name" required />
-        <input id="pPrice" type="number" placeholder="Price (₹)" required />
-        <input id="pCat" placeholder="Category (e.g. Biryani)" required />
-        <input id="pImg" placeholder="Image URL (https://...)" />
-        <textarea id="pDesc" rows="2" placeholder="Description / Half & Full price"></textarea>
-        <button class="btn-wa" type="submit">Add Dish</button>
-      </form>
-      <div id="adminList" style="margin-top:12px;"></div>
-    </section>
-  </div>
-
-  <div id="detailView" class="detail-view">
-    <div class="detail-top">
-      <button class="pill-btn" onclick="backToCatalog()">← Back</button>
-      <strong>Product Details</strong>
-      <button class="pill-btn" onclick="openCart()">Cart (<span id="cartCountDetail">0</span>)</button>
-    </div>
-    <div class="hero-wrap">
-      <img id="dImg" alt="Dish" onclick="zoomCurrent()" />
-      <span class="zoom-tag">Tap to zoom</span>
-    </div>
-    <div class="detail-card">
-      <h2 id="dName" style="margin:0 0 6px;font-size:1.25rem;"></h2>
-      <div class="detail-row">
-        <div>
-          <strong id="dPrice" style="font-size:1.15rem;"></strong>
-          <span id="dCat" style="margin-left:8px;color:#e11d48;font-size:0.86rem;font-weight:600;"></span>
-        </div>
-        <button class="wa-share" onclick="shareDishWhatsApp()">Share on WhatsApp</button>
-      </div>
-      <p id="dDesc" style="color:#4b5563;margin:10px 0 0;font-size:0.92rem;"></p>
-    </div>
-    <div class="more-sec">
-      <div class="more-head">
-        <strong>More Products to Explore</strong>
-        <span id="moreCount" style="color:#6b7280;font-size:0.84rem;"></span>
-      </div>
-      <div class="grid" id="moreGrid" style="padding:0;"></div>
-    </div>
-    <div class="bottom-bar">
-      <button class="btn-outline" onclick="addCurrentToCart()">Add to Cart</button>
-      <button class="btn-wa" onclick="orderCurrentWhatsApp()">WhatsApp Order</button>
-    </div>
-  </div>
-
-  <div class="modal" id="cartModal">
-    <div class="modal-box">
-      <div class="detail-row" style="margin-bottom:8px;"><strong>Your Cart</strong><button class="pill-btn" onclick="closeModal('cartModal')">Close</button></div>
       <div id="cartItems"></div>
-      <div class="detail-row" style="margin-top:12px;">
-        <strong>Total: ₹<span id="cartTotal">0</span></strong>
-        <button class="btn-wa" style="flex:0 0 auto;padding:8px 14px;" onclick="orderCartWhatsApp()">WhatsApp Order</button>
+      <div id="cartFooter"></div>
+    </div>
+  </div>
+
+  <div class="modal" id="lightboxModal" onclick="if(event.target===this)closeModal('lightboxModal')">
+    <div class="lb-counter" id="lbCounter">1 / 1</div>
+    <button type="button" class="lb-close" onclick="closeModal('lightboxModal')">×</button>
+    <button type="button" class="lb-nav lb-prev" onclick="event.stopPropagation();stepLightbox(-1)">‹</button>
+    <img id="lightboxImg" alt="Full view" />
+    <button type="button" class="lb-nav lb-next" onclick="event.stopPropagation();stepLightbox(1)">›</button>
+    <div class="lb-thumbs" id="lbThumbs" onclick="event.stopPropagation()"></div>
+  </div>
+
+  <div class="modal" id="qrModal" onclick="if(event.target===this)closeModal('qrModal')">
+    <div class="sheet qr-box">
+      <h3>Scan Catalogue QR</h3>
+      <img id="qrImg" alt="QR Code" style="width:220px;height:220px;margin:auto;display:block" />
+      <p id="qrLink" style="word-break:break-all;font-size:.82rem;color:var(--muted)"></p>
+      <a id="qrOpenBtn" class="qr-open-link" href="#" target="_blank" rel="noopener noreferrer">Open Website</a>
+      <div><button class="btn btn-light" onclick="closeModal('qrModal')">Close</button></div>
+    </div>
+  </div>
+
+  <div class="modal" id="loginModal" onclick="if(event.target===this)closeModal('loginModal')">
+    <div class="sheet">
+      <h3>Admin Login</h3>
+      <p style="font-size:.85rem;color:var(--muted)">Default password: <b>babu123</b></p>
+      <input id="passInput" type="password" placeholder="Enter Admin Password" />
+      <button class="btn btn-primary" style="width:100%" onclick="loginAdmin()">Login</button>
+    </div>
+  </div>
+
+  <div class="modal" id="adminModal" onclick="if(event.target===this)closeModal('adminModal')">
+    <div class="sheet">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h3>Admin Panel</h3>
+        <button class="btn btn-light" onclick="closeModal('adminModal')">Close</button>
       </div>
-    </div>
-  </div>
-
-  <div class="modal" id="qrModal">
-    <div class="modal-box" style="text-align:center;">
-      <div class="detail-row" style="margin-bottom:8px;"><strong>Catalogue QR</strong><button class="pill-btn" onclick="closeModal('qrModal')">Close</button></div>
-      <img id="qrImg" width="210" height="210" alt="QR" />
-      <p id="qrUrl" style="font-size:0.8rem;color:#6b7280;word-break:break-all;"></p>
-    </div>
-  </div>
-
-  <div class="modal" id="zoomModal">
-    <div class="modal-box">
-      <div class="detail-row" style="margin-bottom:8px;"><strong>Preview</strong><button class="pill-btn" onclick="closeModal('zoomModal')">Close</button></div>
-      <img id="zoomImg" style="width:100%;border-radius:8px;" alt="Zoom" />
-    </div>
-  </div>
-
-  <div class="modal" id="loginModal">
-    <div class="modal-box">
-      <h3 style="margin-top:0;">Admin Login</h3>
-      <form id="loginForm" class="stack">
-        <input id="adminPass" type="password" placeholder="Password" required />
-        <button class="btn-wa" type="submit">Unlock</button>
-      </form>
+      <input type="hidden" id="editId" />
+      <input id="pName" placeholder="Product Name" />
+      <input id="pPrice" type="number" placeholder="Price (INR)" />
+      <input id="pCat" placeholder="Category (e.g. Biryani, Starters)" />
+      <label style="font-size:.85rem;font-weight:600;display:block;margin-bottom:4px">Product Images (Max 4):</label>
+      <div style="display:flex;gap:6px;margin-bottom:6px">
+        <input id="pImgUrl" placeholder="Paste Image URL" style="margin-bottom:0" />
+        <button type="button" class="btn btn-light" onclick="addImageUrl()" style="white-space:nowrap">Add</button>
+      </div>
+      <input id="pImgFile" type="file" accept="image/*" multiple onchange="handleFiles(this)" />
+      <div id="imgPreviewGrid" class="preview-grid"></div>
+      <textarea id="pDesc" placeholder="Description"></textarea>
+      <select id="pStock">
+        <option value="true">Available</option>
+        <option value="false">Out of Stock</option>
+      </select>
+      <button class="btn btn-primary" style="width:100%;margin-bottom:12px" onclick="saveProduct()">Save Product</button>
+      <h4>Manage Products</h4>
+      <div id="adminList"></div>
     </div>
   </div>
 
   <script>
-    const params = new URLSearchParams(location.search);
-    const SHOP_ID = params.get("shop") || "babus-restaurant";
-    const IS_ADMIN_QR = params.get("admin") === "1";
-    const ADMIN_PASS = "babu123";
     const WHATSAPP_NUMBER = "917889526711";
-    const STORAGE_KEY = `babus_menu_${SHOP_ID}`;
+    const PUBLIC_MENU_URL = "https://babus-restaurant.ufumer100.workers.dev/";
+    const STORAGE_KEY = "babus_products_v1";
+    const CART_KEY = "babus_cart_v1";
+    const PASS_KEY = "babus_admin_pass_v1";
+    const MAX_IMAGES = 4;
 
-    const SAMPLE = [
-      { id: 1, name: "Chicken Dum Biryani", price: 250, category: "Biryani", available: true, description: "Half 250 Full 400", image: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=800&q=70" },
-      { id: 2, name: "Paneer Tikka", price: 190, category: "Starters", available: true, description: "Char-grilled cottage cheese cubes.", image: "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=800&q=70" },
-      { id: 3, name: "Butter Chicken", price: 280, category: "General", available: true, description: "Creamy tomato gravy with tandoori chicken.", image: "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=800&q=70" },
-      { id: 4, name: "Garlic Naan", price: 50, category: "General", available: true, description: "Crispy tandoori flatbread.", image: "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=70" }
-    ];
+    const SAMPLE_PRODUCTS = Array.from({ length: 20 }, (_, i) => {
+      const cats = ["Biryani", "Starters", "Curries", "Breads", "Desserts"];
+      const cat = cats[i % cats.length];
+      return {
+        id: i + 1,
+        name: `${cat} Special #${i + 1}`,
+        price: 120 + i * 25,
+        category: cat,
+        images: [
+          `https://picsum.photos/seed/babu${i + 1}a/400/300`,
+          `https://picsum.photos/seed/babu${i + 1}b/400/300`
+        ],
+        description: `Freshly prepared ${cat.toLowerCase()} item #${i + 1} from Babu's Restaurant.`,
+        available: i % 7 !== 0
+      };
+    });
 
-    let items = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || SAMPLE;
-    let cart = [];
-    let selectedCat = "All";
-    let currentItem = null;
-    let adminAuthed = false;
+    function getBaseMenuUrl() {
+      const loc = window.location.href;
+      if (loc.startsWith("http://") || loc.startsWith("https://")) return loc.split("#")[0].split("?")[0];
+      return PUBLIC_MENU_URL;
+    }
+    function getProductImages(p) {
+      if (Array.isArray(p.images) && p.images.length) return p.images;
+      if (p.image) return [p.image];
+      return ["https://picsum.photos/seed/newdish/400/300"];
+    }
+    function getProducts() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) { localStorage.setItem(STORAGE_KEY, JSON.stringify(SAMPLE_PRODUCTS)); return SAMPLE_PRODUCTS; }
+      try { return JSON.parse(raw); } catch { return SAMPLE_PRODUCTS; }
+    }
+    function setProducts(list) { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); }
+    function getCart() { try { return JSON.parse(localStorage.getItem(CART_KEY) || "[]"); } catch { return []; } }
+    function setCart(cart) { localStorage.setItem(CART_KEY, JSON.stringify(cart)); updateCartBadge(); }
+    function updateCartBadge() { document.getElementById("cartCount").textContent = getCart().reduce((s, i) => s + i.qty, 0); }
+    function getProductShareUrl(id) { return `${getBaseMenuUrl()}?dish=${encodeURIComponent(id)}`; }
 
-    const save = () => localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
-    const openModal = id => document.getElementById(id).classList.add("open");
-    const closeModal = id => document.getElementById(id).classList.remove("open");
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+    async function shareWithImage(text, imgUrl, title, waNumber = "") {
+      if (navigator.share && imgUrl) {
+        try {
+          const resp = await fetch(imgUrl, { mode: "cors" });
+          const blob = await resp.blob();
+          const ext = (blob.type.split("/")[1] || "jpg").split(";")[0];
+          const file = new File([blob], `dish.${ext}`, { type: blob.type || "image/jpeg" });
+          if (!navigator.canShare || navigator.canShare({ files: [file] })) {
+            await navigator.share({ title, text, files: [file] });
+            return;
+          }
+        } catch (_) {}
+      }
+      const fallback = [text, imgUrl && imgUrl.startsWith("http") ? `Photo: ${imgUrl}` : ""].filter(Boolean).join("\n");
+      const base = waNumber ? `https://wa.me/${waNumber}?text=` : "https://wa.me/?text=";
+      window.open(`${base}${encodeURIComponent(fallback)}`, "_blank", "noopener,noreferrer");
+    }
+
+    async function shareProductWhatsApp(id, event) {
+      if (event) event.stopPropagation();
+      const p = getProducts().find(x => x.id === id);
+      if (!p) return;
+      const imgs = getProductImages(p);
+      const shareUrl = getProductShareUrl(p.id);
+      const stockText = p.available ? "Available" : "Out of Stock";
+      const text = [
+        `*${p.name}* — ₹${p.price} (${stockText})`,
+        p.category ? `Category: ${p.category}` : "",
+        p.description || "",
+        `Catalogue: ${shareUrl}`
+      ].filter(Boolean).join("\n");
+      await shareWithImage(text, imgs[0], p.name, "");
+    }
+
+    async function orderProductWhatsApp(id) {
+      const p = getProducts().find(x => x.id === id);
+      if (!p || !p.available) return;
+      const imgs = getProductImages(p);
+      const shareUrl = getProductShareUrl(p.id);
+      const text = [
+        `Order for Babu's Restaurant (WhatsApp: ${WHATSAPP_NUMBER})`,
+        `1. *${p.name}* × 1 = ₹${p.price}`,
+        p.category ? `Category: ${p.category}` : "",
+        p.description || "",
+        `Total: ₹${p.price}`,
+        `Catalogue: ${shareUrl}`
+      ].filter(Boolean).join("\n");
+      await shareWithImage(text, imgs[0], `Order: ${p.name}`, WHATSAPP_NUMBER);
+    }
+
+    let selectedCartIds = null;
+    function syncSelectedCart(cart) {
+      const ids = cart.map(x => x.id);
+      if (selectedCartIds === null) selectedCartIds = [...ids];
+      else selectedCartIds = selectedCartIds.filter(id => ids.includes(id));
+    }
+    function toggleCartItemSelect(id) {
+      const cart = getCart();
+      syncSelectedCart(cart);
+      selectedCartIds = selectedCartIds.includes(id)
+        ? selectedCartIds.filter(x => x !== id)
+        : [...selectedCartIds, id];
+      renderCart();
+    }
+    function toggleSelectAllCart(checked) {
+      const cart = getCart();
+      selectedCartIds = checked ? cart.map(x => x.id) : [];
+      renderCart();
+    }
+    function removeFromCart(id) {
+      setCart(getCart().filter(item => item.id !== id));
+      renderCart();
+    }
+    function addToCart(id) {
+      const p = getProducts().find(x => x.id === id);
+      if (!p || !p.available) return;
+      const cart = getCart();
+      const existing = cart.find(x => x.id === id);
+      if (existing) existing.qty += 1;
+      else cart.push({ id: p.id, name: p.name, price: p.price, image: getProductImages(p)[0], qty: 1 });
+      if (selectedCartIds !== null && !selectedCartIds.includes(id)) selectedCartIds.push(id);
+      setCart(cart);
+      alert(`${p.name} cart mein add ho gaya.`);
+    }
+    function changeQty(id, delta) {
+      setCart(getCart().map(item => item.id === id ? { ...item, qty: item.qty + delta } : item).filter(item => item.qty > 0));
+      renderCart();
+    }
+    function openCart() { renderCart(); document.getElementById("cartModal").classList.add("open"); }
+
+    function renderCart() {
+      const cart = getCart();
+      syncSelectedCart(cart);
+      const products = getProducts();
+      const itemsEl = document.getElementById("cartItems");
+      const footerEl = document.getElementById("cartFooter");
+      if (!cart.length) {
+        itemsEl.innerHTML = `<p style="color:var(--muted);text-align:center;padding:18px 0">Cart abhi khaali hai.</p>`;
+        footerEl.innerHTML = "";
+        return;
+      }
+      const selectedItems = cart.filter(x => selectedCartIds.includes(x.id));
+      const subtotal = selectedItems.reduce((sum, item) => {
+        const prod = products.find(p => p.id === item.id);
+        return sum + Number(prod?.price ?? item.price ?? 0) * item.qty;
+      }, 0);
+      const allChecked = selectedItems.length === cart.length;
+
+      const rows = cart.map(item => {
+        const prod = products.find(p => p.id === item.id) || item;
+        const imgSrc = getProductImages(prod)[0] || item.image || "";
+        const price = Number(prod.price ?? item.price ?? 0);
+        const safeName = String(prod.name || item.name || "").replace(/"/g, "&quot;");
+        const checked = selectedCartIds.includes(item.id) ? "checked" : "";
+        return `
+          <div class="cart-item-row">
+            <input type="checkbox" class="cart-select-chk" ${checked} onchange="toggleCartItemSelect(${item.id})" />
+            <img class="cart-thumb" src="${imgSrc}" alt="${safeName}" onclick="closeModal('cartModal');openDetail(${item.id})" />
+            <div class="cart-meta">
+              <div class="cart-title">${prod.name || item.name}</div>
+              <div class="cart-price">₹${price} × ${item.qty} = ₹${price * item.qty}</div>
+              <div class="cart-actions">
+                <div class="qty-box">
+                  <button class="qty-btn" onclick="changeQty(${item.id},-1)">-</button>
+                  <span>${item.qty}</span>
+                  <button class="qty-btn" onclick="changeQty(${item.id},1)">+</button>
+                </div>
+                <button type="button" class="cart-del-btn" onclick="removeFromCart(${item.id})">Delete</button>
+              </div>
+            </div>
+          </div>`;
+      }).join("");
+
+      itemsEl.innerHTML = `
+        <div class="cart-summary-box">
+          <div style="font-size:1.05rem;font-weight:800;margin-bottom:6px">Subtotal ₹${subtotal}</div>
+          <label style="display:flex;align-items:center;gap:6px;font-size:.86rem;margin-bottom:8px;cursor:pointer">
+            <input type="checkbox" style="width:auto;margin:0" ${allChecked ? "checked" : ""} onchange="toggleSelectAllCart(this.checked)" />
+            Select items to order (${selectedItems.length}/${cart.length})
+          </label>
+          <button type="button" class="btn btn-wa" ${selectedItems.length ? "" : "disabled"} onclick="orderSelectedCartWhatsApp()">
+            Order Selected on WhatsApp (${selectedItems.length})
+          </button>
+        </div>
+        <div class="cart-scroll-list">${rows}</div>`;
+
+      footerEl.innerHTML = `<button class="btn btn-light" style="width:100%;margin-top:8px" onclick="selectedCartIds=[];setCart([]);renderCart()">Clear Cart</button>`;
+    }
+
+    async function orderSelectedCartWhatsApp() {
+      const cart = getCart();
+      syncSelectedCart(cart);
+      const products = getProducts();
+      const selected = cart.filter(x => selectedCartIds.includes(x.id));
+      if (!selected.length) return;
+      const lines = selected.map((item, idx) => {
+        const prod = products.find(p => p.id === item.id) || item;
+        const price = Number(prod.price ?? item.price ?? 0);
+        return `${idx + 1}. *${prod.name || item.name}* × ${item.qty} = ₹${price * item.qty}`;
+      });
+      const total = selected.reduce((s, item) => {
+        const prod = products.find(p => p.id === item.id) || item;
+        return s + Number(prod.price ?? item.price ?? 0) * item.qty;
+      }, 0);
+      const firstProd = products.find(p => p.id === selected[0].id) || selected[0];
+      const firstImg = getProductImages(firstProd)[0] || selected[0].image || "";
+      const text = [
+        `Order for Babu's Restaurant (WhatsApp: ${WHATSAPP_NUMBER})`,
+        ...lines,
+        `Total: ₹${total}`,
+        `Catalogue: ${getBaseMenuUrl()}`
+      ].join("\n");
+      await shareWithImage(text, firstImg, "Babu's Restaurant Order", WHATSAPP_NUMBER);
+    }
+
+    let selectedCat = "All", adminAuthed = false, formImages = [], currentDetailImgs = [], lbIndex = 0, lbTouchStartX = 0;
 
     function renderCats() {
-      const cats = ["All", ...new Set(items.map(i => i.category))];
-      const bar = document.getElementById("catsBar");
-      bar.innerHTML = "";
-      cats.forEach(c => {
-        const b = document.createElement("button");
-        b.className = "cat" + (c === selectedCat ? " active" : "");
-        b.textContent = c;
-        b.onclick = () => { selectedCat = c; renderCats(); renderGrid(); };
-        bar.appendChild(b);
-      });
+      const cats = ["All", ...new Set(getProducts().map(p => p.category))];
+      document.getElementById("catsBar").innerHTML = cats.map(c => `<button class="chip ${c === selectedCat ? "active" : ""}" onclick="selectCat('${c.replace(/'/g, "\\'")}')">${c}</button>`).join("");
+    }
+    function selectCat(c) { selectedCat = c; renderCats(); render(); }
+
+    function renderRelCard(p) {
+      const img = getProductImages(p)[0];
+      const safeName = String(p.name || "").replace(/"/g, "&quot;");
+      return `<div class="rel-card" onclick="openDetail(${p.id})"><img src="${img}" alt="${safeName}" /><div class="rel-body"><div class="rel-name">${p.name}</div><div class="rel-price">₹${p.price}</div></div></div>`;
     }
 
-    function cardHTML(i) {
-      return `
-        <article class="card" onclick="openDetail(${i.id})">
-          <img src="${i.image || "https://via.placeholder.com/600x450?text=Dish"}" alt="${i.name}" />
-          <div class="card-body">
-            <span class="badge">${i.available === false ? "Unavailable" : "Available"}</span>
-            <p class="title">${i.name}</p>
-            <div class="price">₹${i.price}</div>
-          </div>
-        </article>
-      `;
-    }
-
-    function renderGrid() {
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const list = items.filter(i =>
-        (selectedCat === "All" || i.category === selectedCat) &&
-        (!q || i.name.toLowerCase().includes(q) || (i.description || "").toLowerCase().includes(q))
+    function render() {
+      const q = document.getElementById("searchInput").value.toLowerCase().trim();
+      const list = getProducts().filter(p =>
+        (selectedCat === "All" || p.category === selectedCat) &&
+        (!q || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || (p.description || "").toLowerCase().includes(q))
       );
-      document.getElementById("grid").innerHTML = list.map(cardHTML).join("") || `<p>No dishes found.</p>`;
+      document.getElementById("grid").innerHTML = list.map(p => {
+        const img = getProductImages(p)[0];
+        const safeName = String(p.name || "").replace(/"/g, "&quot;");
+        return `
+          <div class="card" onclick="openDetail(${p.id})">
+            <img src="${img}" alt="${safeName}" />
+            <div class="card-body">
+              <span class="badge ${p.available ? "in" : "out"}">${p.available ? "Available" : "Out of Stock"}</span>
+              <div class="title">${p.name}</div>
+              <div class="price">₹${p.price}</div>
+            </div>
+          </div>`;
+      }).join("") || `<p style="padding:16px;color:var(--muted)">Koi item nahi mila.</p>`;
+    }
+
+    function switchDetailImgByIndex(idx) {
+      if (!currentDetailImgs.length) return;
+      const safeIdx = (idx + currentDetailImgs.length) % currentDetailImgs.length;
+      const mainImg = document.getElementById("detailMainImg");
+      if (mainImg) mainImg.src = currentDetailImgs[safeIdx];
+      document.querySelectorAll(".mp-dot").forEach((d, i) => d.classList.toggle("active", i === safeIdx));
+      document.querySelectorAll(".thumbs img").forEach((t, i) => t.classList.toggle("active", i === safeIdx));
     }
 
     function openDetail(id) {
-      const item = items.find(i => i.id === id);
-      if (!item) return;
-      currentItem = item;
-      document.getElementById("catalogView").style.display = "none";
-      document.getElementById("detailView").style.display = "block";
-      document.getElementById("dImg").src = item.image || "https://via.placeholder.com/600x450?text=Dish";
-      document.getElementById("dName").textContent = item.name;
-      document.getElementById("dPrice").textContent = `₹${item.price}`;
-      document.getElementById("dCat").textContent = item.category;
-      document.getElementById("dDesc").textContent = item.description || "";
-      const others = items.filter(i => i.id !== id);
-      document.getElementById("moreCount").textContent = `${others.length} items`;
-      document.getElementById("moreGrid").innerHTML = others.map(cardHTML).join("");
-      window.scrollTo(0, 0);
+      const all = getProducts();
+      const p = all.find(x => x.id === id);
+      if (!p) return;
+      const imgs = getProductImages(p);
+      currentDetailImgs = imgs;
+      const sameCat = all.filter(x => x.id !== p.id && x.category === p.category);
+      const otherItems = all.filter(x => x.id !== p.id && x.category !== p.category);
+      const galleryExtras = imgs.length > 1
+        ? `<div class="mp-dots">${imgs.map((_, i) => `<button type="button" class="mp-dot ${i === 0 ? "active" : ""}" onclick="switchDetailImgByIndex(${i})"></button>`).join("")}</div><div class="thumbs">${imgs.map((src, i) => `<img src="${src}" class="${i === 0 ? "active" : ""}" onclick="switchDetailImgByIndex(${i})" alt="Thumb ${i + 1}" />`).join("")}</div>`
+        : "";
+      const safeName = String(p.name || "").replace(/"/g, "&quot;");
+
+      document.getElementById("detailBody").innerHTML = `
+        <div class="mp-top">
+          <button class="mp-icon-btn" onclick="closeModal('detailModal')">← Back</button>
+          <strong style="font-size:.94rem;color:#111827">Product Details</strong>
+          <button class="mp-icon-btn" onclick="closeModal('detailModal');openCart()">Cart (${getCart().reduce((s, x) => s + x.qty, 0)})</button>
+        </div>
+        <div class="mp-scroll" id="mpScrollArea">
+          <div class="mp-gallery">
+            <div class="main-img-wrap" onclick="openLightbox(document.getElementById('detailMainImg').src)">
+              <img id="detailMainImg" src="${imgs[0]}" alt="${safeName}" />
+              <span class="zoom-hint">Tap to zoom</span>
+            </div>
+            ${galleryExtras}
+          </div>
+          <div class="mp-card">
+            <h2 class="mp-title">${p.name}</h2>
+            <div class="mp-price-row">
+              <div class="mp-price-left">
+                <span class="mp-price">₹${p.price}</span>
+                <span class="mp-cat">${p.category}</span>
+              </div>
+              <button type="button" class="mp-inline-share" onclick="shareProductWhatsApp(${p.id},event)">Share on WhatsApp</button>
+            </div>
+            <p class="mp-desc">${p.description || ""}</p>
+          </div>
+          ${sameCat.length ? `<div class="mp-card"><div class="mp-sec-head"><span class="mp-sec-title">Related Products</span><span class="mp-sec-count">${sameCat.length} items</span></div><div class="related-grid">${sameCat.map(renderRelCard).join("")}</div></div>` : ""}
+          ${otherItems.length ? `<div class="mp-card"><div class="mp-sec-head"><span class="mp-sec-title">More Products to Explore</span><span class="mp-sec-count">${otherItems.length} items</span></div><div class="related-grid">${otherItems.map(renderRelCard).join("")}</div></div>` : ""}
+        </div>
+        <div class="mp-bottom-bar">
+          <button type="button" class="mp-btn-cart" onclick="addToCart(${p.id})" ${p.available ? "" : "disabled"}>Add to Cart</button>
+          <button type="button" class="mp-btn-wa-order" onclick="orderProductWhatsApp(${p.id})" ${p.available ? "" : "disabled"}>${p.available ? "WhatsApp Order" : "Out of Stock"}</button>
+        </div>`;
+
+      const scroller = document.getElementById("mpScrollArea");
+      if (scroller) scroller.scrollTop = 0;
+      document.getElementById("detailModal").classList.add("open");
     }
 
-    function backToCatalog() {
-      document.getElementById("detailView").style.display = "none";
-      document.getElementById("catalogView").style.display = "block";
+    function openLightbox(src) {
+      if (!currentDetailImgs.length) currentDetailImgs = [src];
+      lbIndex = Math.max(0, currentDetailImgs.indexOf(src));
+      updateLightbox();
+      document.getElementById("lightboxModal").classList.add("open");
     }
-
-    function zoomCurrent() {
-      if (!currentItem?.image) return;
-      document.getElementById("zoomImg").src = currentItem.image;
-      openModal("zoomModal");
+    function stepLightbox(delta) {
+      if (!currentDetailImgs.length) return;
+      lbIndex = (lbIndex + delta + currentDetailImgs.length) % currentDetailImgs.length;
+      updateLightbox();
     }
-
-    function updateCartBadges() {
-      const count = cart.reduce((s, c) => s + c.qty, 0);
-      document.getElementById("cartCount").textContent = count;
-      document.getElementById("cartCountDetail").textContent = count;
-    }
-
-    function addToCart(item) {
-      const found = cart.find(c => c.id === item.id);
-      if (found) found.qty += 1;
-      else cart.push({ ...item, qty: 1 });
-      updateCartBadges();
-    }
-
-    function addCurrentToCart() {
-      if (!currentItem) return;
-      addToCart(currentItem);
-      alert("Added to cart");
-    }
-
-    function openCart() {
-      const total = cart.reduce((s, c) => s + c.qty * Number(c.price), 0);
-      document.getElementById("cartTotal").textContent = total;
-      document.getElementById("cartItems").innerHTML = cart.map(c => `
-        <div class="row-item"><span>${c.name} × ${c.qty}</span><strong>₹${c.qty * Number(c.price)}</strong></div>
-      `).join("") || `<p style="color:#6b7280;">Cart is empty.</p>`;
-      openModal("cartModal");
-    }
-
-    function orderCurrentWhatsApp() {
-      if (!currentItem) return;
-      const msg = encodeURIComponent(`Order from ${SHOP_ID}:\n- ${currentItem.name} (₹${currentItem.price})`);
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank");
-    }
-
-    function shareDishWhatsApp() {
-      if (!currentItem) return;
-      const msg = encodeURIComponent(`${currentItem.name} - ₹${currentItem.price}\n${location.href}`);
-      window.open(`https://wa.me/?text=${msg}`, "_blank");
-    }
-
-    function orderCartWhatsApp() {
-      if (!cart.length) return;
-      const lines = cart.map(c => `- ${c.name} x${c.qty} (₹${c.qty * Number(c.price)})`);
-      const total = cart.reduce((s, c) => s + c.qty * Number(c.price), 0);
-      const msg = encodeURIComponent(`Order from ${SHOP_ID}:\n${lines.join("\n")}\nTotal: ₹${total}`);
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank");
+    function updateLightbox() {
+      const src = currentDetailImgs[lbIndex];
+      document.getElementById("lightboxImg").src = src;
+      document.getElementById("lbCounter").textContent = `${lbIndex + 1} / ${currentDetailImgs.length}`;
+      document.getElementById("lbThumbs").innerHTML = currentDetailImgs.map((u, i) => `<img src="${u}" class="${i === lbIndex ? "active" : ""}" onclick="lbIndex=${i};updateLightbox()" />`).join("");
     }
 
     function openQR() {
-      const url = `${location.origin}${location.pathname}?shop=${encodeURIComponent(SHOP_ID)}`;
-      document.getElementById("qrImg").src = `https://api.qrserver.com/v1/create-qr-code/?size=210x210&data=${encodeURIComponent(url)}`;
-      document.getElementById("qrUrl").textContent = url;
-      openModal("qrModal");
+      const url = getBaseMenuUrl();
+      document.getElementById("qrLink").textContent = url;
+      document.getElementById("qrOpenBtn").href = url;
+      document.getElementById("qrImg").src = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(url)}`;
+      document.getElementById("qrModal").classList.add("open");
     }
 
-    function toggleAdmin() {
-      if (!adminAuthed) return openModal("loginModal");
-      const p = document.getElementById("adminPanel");
-      p.style.display = p.style.display === "block" ? "none" : "block";
+    function openAdminGate() {
+      if (adminAuthed) { renderAdminList(); document.getElementById("adminModal").classList.add("open"); return; }
+      document.getElementById("loginModal").classList.add("open");
     }
-
-    function renderAdmin() {
-      document.getElementById("adminList").innerHTML = items.map(i => `
-        <div class="row-item">
-          <span><strong>${i.name}</strong> — ₹${i.price}</span>
-          <button class="pill-btn" onclick="deleteItem(${i.id})">Delete</button>
-        </div>
-      `).join("");
-    }
-
-    function deleteItem(id) {
-      items = items.filter(i => i.id !== id);
-      save(); renderCats(); renderGrid(); renderAdmin();
-    }
-
-    document.getElementById("addForm").addEventListener("submit", e => {
-      e.preventDefault();
-      items.unshift({
-        id: Date.now(),
-        name: document.getElementById("pName").value.trim(),
-        price: Number(document.getElementById("pPrice").value),
-        category: document.getElementById("pCat").value.trim() || "General",
-        image: document.getElementById("pImg").value.trim(),
-        description: document.getElementById("pDesc").value.trim(),
-        available: true
-      });
-      save(); e.target.reset(); renderCats(); renderGrid(); renderAdmin();
-    });
-
-    document.getElementById("loginForm").addEventListener("submit", e => {
-      e.preventDefault();
-      if (document.getElementById("adminPass").value === ADMIN_PASS) {
+    function loginAdmin() {
+      const pass = document.getElementById("passInput").value;
+      const saved = localStorage.getItem(PASS_KEY) || "babu123";
+      if (pass === saved) {
         adminAuthed = true;
         closeModal("loginModal");
-        document.getElementById("adminPanel").style.display = "block";
-        renderAdmin();
-      } else alert("Wrong password");
-    });
-
-    document.getElementById("searchInput").oninput = renderGrid;
-    if (IS_ADMIN_QR) {
-      document.getElementById("adminBtn").style.display = "inline-block";
-      openModal("loginModal");
+        renderAdminList();
+        document.getElementById("adminModal").classList.add("open");
+      } else alert("Galat password.");
+    }
+    function renderImgPreviews() {
+      document.getElementById("imgPreviewGrid").innerHTML = formImages.map((u, i) => `<div class="preview-box"><img src="${u}" /><button type="button" class="preview-del" onclick="formImages.splice(${i},1);renderImgPreviews()">×</button></div>`).join("");
+    }
+    function addImageUrl() {
+      const val = document.getElementById("pImgUrl").value.trim();
+      if (!val || formImages.length >= MAX_IMAGES) return;
+      formImages.push(val);
+      document.getElementById("pImgUrl").value = "";
+      renderImgPreviews();
+    }
+    function handleFiles(input) {
+      Array.from(input.files || []).slice(0, MAX_IMAGES - formImages.length).forEach(file => {
+        const reader = new FileReader();
+        reader.onload = e => { if (formImages.length < MAX_IMAGES) { formImages.push(e.target.result); renderImgPreviews(); } };
+        reader.readAsDataURL(file);
+      });
+      input.value = "";
+    }
+    function saveProduct() {
+      const idVal = document.getElementById("editId").value;
+      const name = document.getElementById("pName").value.trim();
+      const price = Number(document.getElementById("pPrice").value || 0);
+      const category = document.getElementById("pCat").value.trim() || "Special";
+      const description = document.getElementById("pDesc").value.trim();
+      const available = document.getElementById("pStock").value === "true";
+      if (!name) return alert("Product name zaroori hai.");
+      const list = getProducts();
+      const images = formImages.length ? formImages.slice(0, MAX_IMAGES) : ["https://picsum.photos/seed/newdish/400/300"];
+      if (idVal) {
+        const idx = list.findIndex(x => String(x.id) === String(idVal));
+        if (idx > -1) list[idx] = { ...list[idx], name, price, category, description, available, images };
+      } else {
+        const nextId = list.reduce((m, x) => Math.max(m, Number(x.id) || 0), 0) + 1;
+        list.unshift({ id: nextId, name, price, category, description, available, images });
+      }
+      setProducts(list);
+      document.getElementById("editId").value = "";
+      document.getElementById("pName").value = "";
+      document.getElementById("pPrice").value = "";
+      document.getElementById("pCat").value = "";
+      document.getElementById("pDesc").value = "";
+      formImages = [];
+      renderImgPreviews();
+      renderCats(); render(); renderAdminList();
+    }
+    function editProduct(id) {
+      const p = getProducts().find(x => x.id === id);
+      if (!p) return;
+      document.getElementById("editId").value = p.id;
+      document.getElementById("pName").value = p.name;
+      document.getElementById("pPrice").value = p.price;
+      document.getElementById("pCat").value = p.category;
+      document.getElementById("pDesc").value = p.description || "";
+      document.getElementById("pStock").value = String(p.available);
+      formImages = [...getProductImages(p)].slice(0, MAX_IMAGES);
+      renderImgPreviews();
+    }
+    function deleteProduct(id) {
+      setProducts(getProducts().filter(x => x.id !== id));
+      renderCats(); render(); renderAdminList();
+    }
+    function renderAdminList() {
+      document.getElementById("adminList").innerHTML = getProducts().map(p => `
+        <div class="admin-item">
+          <div><b>${p.name}</b> — ₹${p.price} <span style="font-size:.78rem;color:var(--muted)">(${p.category})</span></div>
+          <div style="display:flex;gap:6px">
+            <button class="btn btn-light" onclick="editProduct(${p.id})">Edit</button>
+            <button class="btn btn-light" style="color:#b91c1c" onclick="deleteProduct(${p.id})">Del</button>
+          </div>
+        </div>`).join("");
     }
 
-    renderCats();
-    renderGrid();
-    updateCartBadges();
+    function openDishFromUrl() {
+      const idNum = Number(new URLSearchParams(window.location.search).get("dish"));
+      if (Number.isFinite(idNum) && getProducts().some(x => x.id === idNum)) openDetail(idNum);
+    }
+
+    const lbModal = document.getElementById("lightboxModal");
+    lbModal.addEventListener("touchstart", e => { lbTouchStartX = e.changedTouches[0].clientX; }, { passive: true });
+    lbModal.addEventListener("touchend", e => {
+      const dx = e.changedTouches[0].clientX - lbTouchStartX;
+      if (Math.abs(dx) > 40) stepLightbox(dx < 0 ? 1 : -1);
+    }, { passive: true });
+
+    updateCartBadge(); renderCats(); render(); openDishFromUrl();
+
+    const isAdminLink = new URLSearchParams(window.location.search).get("admin") === "1";
+    if (isAdminLink) {
+      document.getElementById("adminBtn").style.display = "inline-block";
+    }
+
+    (() => {
+      const params = new URLSearchParams(location.search);
+      const isCust = params.get("view") === "customer";
+
+      const custUrl = () => {
+        const base = typeof getBaseMenuUrl === "function"
+          ? getBaseMenuUrl()
+          : `${location.origin}${location.pathname}`;
+        return `${base}?view=customer`;
+      };
+
+      const shareFriends = async () => {
+        const u = custUrl();
+        const qr = `https://api.qrserver.com/v1/create-qr-code/?size=400x400&data=${encodeURIComponent(u)}`;
+        const text = `Babu's Restaurant menu: ${u}\nQR: ${qr}`;
+        if (navigator.share) {
+          try { await navigator.share({ title: "Babu's Restaurant", text, url: u }); return; } catch (_) {}
+        }
+        window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+      };
+
+      const syncUI = () => {
+        const adminBtn = document.getElementById("adminBtn");
+        if (!adminBtn) return;
+
+        if (isCust) {
+          if (!document.getElementById("shareFriendBtn")) {
+            const btn = document.createElement("button");
+            btn.id = "shareFriendBtn";
+            btn.type = "button";
+            btn.className = "btn btn-share-friend";
+            btn.textContent = "Share with Friends";
+            btn.onclick = shareFriends;
+            adminBtn.replaceWith(btn);
+          } else {
+            adminBtn.remove();
+          }
+          window.openAdminGate = () => {};
+        } else if (params.get("admin") === "1") {
+          adminBtn.style.display = "inline-block";
+        }
+      };
+
+      const origQR = window.openQR;
+      window.openQR = () => {
+        const u = custUrl();
+        if (typeof origQR === "function") origQR();
+        const img = document.getElementById("qrImg");
+        const link = document.getElementById("qrLink");
+        const openBtn = document.getElementById("qrOpenBtn");
+        const modal = document.getElementById("qrModal");
+        if (img) img.src = `https://api.qrserver.com/v1/create-qr-code/?size=400x400&data=${encodeURIComponent(u)}`;
+        if (link) link.textContent = u;
+        if (openBtn) openBtn.href = u;
+        if (modal) modal.classList.add("open");
+      };
+
+      syncUI();
+      addEventListener("DOMContentLoaded", syncUI);
+      addEventListener("load", syncUI);
+    })();
   </script>
 </body>
 </html>
