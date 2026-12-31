@@ -16,241 +16,90 @@
       --green-bg: #dcfce7;
       --amber: #b45309;
       --amber-bg: #fef3c7;
+      --rose-text: #b45369;
+      --rose-border: #e5b8c2;
+      --rose-bg: #fff1f4;
     }
     * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-    }
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: #fff;
-      border-bottom: 1px solid var(--border);
-      padding: 12px 14px;
-    }
-    .top-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
+    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); }
+    .topbar { position: sticky; top: 0; z-index: 20; background: #fff; border-bottom: 1px solid var(--border); padding: 12px 14px; }
+    .top-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .brand { font-weight: 700; font-size: 1.05rem; }
     .top-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-    .pill-btn {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 5px 10px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
+    .pill-btn { background: #fff; border: 1px solid var(--border); border-radius: 999px; padding: 6px 12px; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+    .pill-btn.cart-colored {
+      background: var(--rose-bg);
+      border: 1.5px solid var(--rose-border);
+      color: var(--rose-text);
     }
-    .pill-btn.admin {
-      background: var(--purple);
-      border-color: var(--purple);
-      color: #fff;
-    }
+    .pill-btn.admin { background: var(--purple); border-color: var(--purple); color: #fff; }
     .search-wrap { margin-top: 10px; }
-    .search-wrap input {
-      width: 100%;
-      padding: 9px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #f9fafb;
-      font-size: 0.92rem;
-    }
-    .cats {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding: 10px 14px;
-      background: #fff;
-      border-bottom: 1px solid var(--border);
-    }
-    .cat {
-      white-space: nowrap;
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--text);
-      padding: 6px 13px;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
+    .search-wrap input { width: 100%; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--border); background: #f9fafb; font-size: 0.92rem; }
+    .cats { display: flex; gap: 8px; overflow-x: auto; padding: 10px 14px; background: #fff; border-bottom: 1px solid var(--border); }
+    .cat { white-space: nowrap; border: 1px solid var(--border); background: #fff; color: var(--text); padding: 6px 13px; border-radius: 999px; font-size: 0.84rem; font-weight: 600; cursor: pointer; }
     .cat.active { background: var(--purple); border-color: var(--purple); color: #fff; }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      padding: 12px;
-      max-width: 900px;
-      margin: 0 auto;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
-      cursor: pointer;
-    }
-    .card img {
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      object-fit: cover;
-      display: block;
-      background: #e5e7eb;
-    }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 12px; max-width: 900px; margin: 0 auto; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; cursor: pointer; }
+    .card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; background: #e5e7eb; }
     .card-body { padding: 9px 10px 11px; }
-    .badge {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 999px;
-      margin-bottom: 5px;
-    }
+    .badge { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 2px 7px; border-radius: 999px; margin-bottom: 5px; }
     .badge.ok { color: var(--green); background: var(--green-bg); }
     .badge.out { color: var(--amber); background: var(--amber-bg); }
     .title { font-size: 0.92rem; font-weight: 600; margin: 0 0 3px; }
-    .price { font-size: 0.9rem; font-weight: 700; color: var(--text); }
+    .price { font-size: 0.9rem; font-weight: 700; }
 
-    /* Detail View */
-    .detail-view { display: none; padding-bottom: 84px; max-width: 680px; margin: 0 auto; }
-    .detail-top {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: #fff;
-      border-bottom: 1px solid var(--border);
-      padding: 12px 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .hero-wrap { position: relative; background: #fff; }
-    .hero-wrap img { width: 100%; max-height: 350px; object-fit: cover; display: block; cursor: zoom-in; }
-    .zoom-tag {
-      position: absolute;
-      right: 10px;
-      bottom: 10px;
-      background: rgba(0,0,0,0.65);
-      color: #fff;
-      font-size: 0.75rem;
-      padding: 4px 9px;
-      border-radius: 6px;
-    }
-    .gallery-bar {
-      background: #fff;
-      padding: 10px 14px;
-      border-bottom: 1px solid var(--border);
-    }
+    /* Meesho-style Detail View */
+    .detail-view { display: none; padding-bottom: 84px; max-width: 680px; margin: 0 auto; background: var(--bg); min-height: 100vh; }
+    .detail-top { position: sticky; top: 0; z-index: 20; background: #fff; border-bottom: 1px solid var(--border); padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; }
+    .carousel-wrap { position: relative; background: #fff; overflow: hidden; }
+    .carousel-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; }
+    .carousel-track::-webkit-scrollbar { display: none; }
+    .slide { flex: 0 0 100%; width: 100%; scroll-snap-align: start; position: relative; }
+    .slide img { width: 100%; height: 340px; object-fit: cover; display: block; cursor: zoom-in; user-select: none; }
+    .zoom-tag { position: absolute; right: 10px; bottom: 10px; background: rgba(0,0,0,0.65); color: #fff; font-size: 0.75rem; padding: 4px 9px; border-radius: 6px; pointer-events: none; }
+    .dots-bar { display: flex; justify-content: center; align-items: center; gap: 6px; padding: 8px 0 4px; background: #fff; }
+    .dot { width: 7px; height: 7px; border-radius: 999px; background: #d1d5db; border: none; padding: 0; cursor: pointer; }
+    .dot.active { width: 18px; background: #e11d48; }
+    .gallery-bar { background: #fff; padding: 8px 14px 12px; border-bottom: 1px solid var(--border); }
     .thumbs { display: flex; gap: 8px; overflow-x: auto; }
-    .thumb {
-      width: 62px; height: 48px; object-fit: cover; border-radius: 6px;
-      border: 2px solid transparent; cursor: pointer; background: #e5e7eb;
-    }
-    .thumb.active { border-color: var(--purple); }
-    .img-share-row {
-      margin-top: 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-    .wa-share {
-      border: 1px solid var(--green);
-      color: var(--green);
-      background: #fff;
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .detail-card { background: #fff; padding: 14px; border-bottom: 1px solid var(--border); }
+    .thumb { width: 62px; height: 48px; object-fit: cover; border-radius: 6px; border: 2px solid transparent; cursor: pointer; background: #e5e7eb; flex-shrink: 0; }
+    .thumb.active { border-color: #e11d48; }
+    .img-share-row { margin-top: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .wa-share { border: 1px solid var(--green); color: var(--green); background: #fff; padding: 6px 12px; border-radius: 8px; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+    .detail-card { background: #fff; padding: 14px; border-bottom: 1px solid var(--border); margin-top: 8px; }
     .detail-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .more-sec { padding: 14px; }
+    .more-sec { padding: 14px; background: #fff; margin-top: 8px; }
     .more-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-    .bottom-bar {
-      position: fixed;
-      left: 0; right: 0; bottom: 0;
-      background: #fff;
-      border-top: 1px solid var(--border);
-      padding: 10px 12px;
-      display: flex;
-      gap: 10px;
-      z-index: 30;
-    }
-    .btn-outline {
-      flex: 1;
-      background: #fff;
-      border: 1px solid var(--border);
-      padding: 11px;
-      border-radius: 8px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .btn-wa {
-      flex: 1;
-      background: var(--green);
-      color: #fff;
-      border: none;
-      padding: 11px;
-      border-radius: 8px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .btn-out {
-      flex: 1;
-      background: var(--green-bg);
-      color: var(--green);
-      border: none;
-      padding: 11px;
-      border-radius: 8px;
-      font-weight: 700;
-      cursor: not-allowed;
-    }
 
-    /* Admin Panel */
-    .admin-box {
-      max-width: 900px;
-      margin: 12px auto;
-      background: #fff;
+    .bottom-bar { position: fixed; left: 0; right: 0; bottom: 0; background: #fff; border-top: 1px solid var(--border); padding: 10px 12px; display: flex; gap: 10px; z-index: 30; }
+    .btn-outline { flex: 1; background: var(--rose-bg); color: var(--rose-text); border: 1.5px solid var(--rose-border); padding: 11px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+    .btn-wa { flex: 1; background: var(--green); color: #fff; border: none; padding: 11px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+    .btn-out { flex: 1; background: var(--green-bg); color: var(--green); border: none; padding: 11px; border-radius: 8px; font-weight: 700; cursor: not-allowed; }
+
+    .admin-box { max-width: 900px; margin: 12px auto; background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 14px; display: none; }
+    .stack { display: flex; flex-direction: column; gap: 8px; }
+    .stack input, .stack select, .stack textarea { padding: 9px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.9rem; }
+    .gallery-slots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .slot { border: 1px dashed var(--border); border-radius: 8px; padding: 8px; background: #fafafa; }
+    .slot img { width: 100%; height: 78px; object-fit: cover; border-radius: 6px; margin-top: 6px; background: #e5e7eb; }
+    .admin-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 9px 0; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+
+    /* Embedded QR Share Card */
+    .qr-share-box {
+      margin-top: 12px;
+      background: #f8fafc;
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 14px;
-      display: none;
+      padding: 12px;
+      text-align: left;
     }
-    .stack { display: flex; flex-direction: column; gap: 8px; }
-    .stack input, .stack select, .stack textarea {
-      padding: 9px 10px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.9rem;
-    }
-    .admin-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      padding: 9px 0;
-      border-bottom: 1px solid var(--border);
-      flex-wrap: wrap;
-    }
-    .modal {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.65);
-      display: none; align-items: center; justify-content: center; padding: 14px; z-index: 60;
-    }
+    .qr-share-title { font-size: 0.9rem; font-weight: 700; margin: 0 0 4px; }
+    .qr-share-sub { font-size: 0.78rem; color: var(--muted); margin: 0 0 10px; word-break: break-all; }
+    .qr-share-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.65); display: none; align-items: center; justify-content: center; padding: 14px; z-index: 60; }
     .modal.open { display: flex; }
-    .modal-box {
-      background: #fff; border-radius: 12px; width: 100%; max-width: 480px;
-      max-height: 88vh; overflow: auto; padding: 14px;
-    }
+    .modal-box { background: #fff; border-radius: 12px; width: 100%; max-width: 480px; max-height: 88vh; overflow: auto; padding: 14px; }
     .row-item { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border); }
   </style>
 </head>
@@ -260,21 +109,19 @@
       <div class="top-row">
         <div class="brand" id="shopTitle">Babu's Restaurant</div>
         <div class="top-actions">
-          <button class="pill-btn" onclick="openCart()">Cart (<span id="cartCount">0</span>)</button>
+          <button class="pill-btn cart-colored" onclick="openCart()">Cart (<span id="cartCount">0</span>)</button>
           <button class="pill-btn" onclick="openQR()">QR</button>
-          <button class="pill-btn admin" onclick="toggleAdmin()">Admin</button>
+          <button class="pill-btn admin" id="adminBtn" style="display:none;" onclick="toggleAdmin()">Admin</button>
         </div>
       </div>
-      <div class="search-wrap">
-        <input id="searchInput" type="search" placeholder="Search dishes, biryani, snacks..." />
-      </div>
+      <div class="search-wrap"><input id="searchInput" type="search" placeholder="Search dishes, biryani, snacks..." /></div>
     </header>
 
     <div class="cats" id="catsBar"></div>
 
     <section class="admin-box" id="adminPanel">
       <div class="detail-row" style="margin-bottom:8px;">
-        <h3 style="margin:0;">Admin Panel (Add / Edit Products & 4 Images)</h3>
+        <h3 style="margin:0;">Admin Panel (Gallery se 4 Photos)</h3>
         <button class="pill-btn" onclick="resetForm()">+ New Dish</button>
       </div>
       <form id="dishForm" class="stack">
@@ -286,10 +133,12 @@
           <option value="true">Available</option>
           <option value="false">Out of Stock</option>
         </select>
-        <input id="img1" placeholder="Image 1 URL (https://...)" />
-        <input id="img2" placeholder="Image 2 URL (https://...)" />
-        <input id="img3" placeholder="Image 3 URL (https://...)" />
-        <input id="img4" placeholder="Image 4 URL (https://...)" />
+        <div class="gallery-slots">
+          <div class="slot"><label style="font-size:0.78rem;font-weight:700;">Photo 1</label><input type="file" accept="image/*" onchange="pickGalleryPhoto(0, this)" /><img id="prev0" alt="Preview 1" /></div>
+          <div class="slot"><label style="font-size:0.78rem;font-weight:700;">Photo 2</label><input type="file" accept="image/*" onchange="pickGalleryPhoto(1, this)" /><img id="prev1" alt="Preview 2" /></div>
+          <div class="slot"><label style="font-size:0.78rem;font-weight:700;">Photo 3</label><input type="file" accept="image/*" onchange="pickGalleryPhoto(2, this)" /><img id="prev2" alt="Preview 3" /></div>
+          <div class="slot"><label style="font-size:0.78rem;font-weight:700;">Photo 4</label><input type="file" accept="image/*" onchange="pickGalleryPhoto(3, this)" /><img id="prev3" alt="Preview 4" /></div>
+        </div>
         <textarea id="pDesc" rows="2" placeholder="Description"></textarea>
         <button class="btn-wa" type="submit" id="saveDishBtn">Save Dish</button>
       </form>
@@ -303,18 +152,18 @@
     <div class="detail-top">
       <button class="pill-btn" onclick="backToCatalog()">← Back</button>
       <strong>Product Details</strong>
-      <button class="pill-btn" onclick="openCart()">Cart (<span id="cartCountDetail">0</span>)</button>
+      <button class="pill-btn cart-colored" onclick="openCart()">Cart (<span id="cartCountDetail">0</span>)</button>
     </div>
 
-    <div class="hero-wrap">
-      <img id="dImg" alt="Dish" onclick="zoomCurrent()" />
-      <span class="zoom-tag">Tap to zoom</span>
+    <div class="carousel-wrap">
+      <div class="carousel-track" id="carouselTrack"></div>
     </div>
+    <div class="dots-bar" id="dotsBar"></div>
 
     <div class="gallery-bar">
       <div class="thumbs" id="thumbsRow"></div>
       <div class="img-share-row">
-        <span id="imgCounter" style="font-size:0.8rem;color:#6b7280;">Image 1 of 4</span>
+        <span id="imgCounter" style="font-size:0.8rem;color:#6b7280;">Slide 1 of 4</span>
         <button class="wa-share" onclick="shareCurrentImageWhatsApp()">Share on WhatsApp</button>
       </div>
     </div>
@@ -332,10 +181,7 @@
     </div>
 
     <div class="more-sec">
-      <div class="more-head">
-        <strong>Related Products</strong>
-        <span id="relatedCount" style="color:#6b7280;font-size:0.84rem;"></span>
-      </div>
+      <div class="more-head"><strong>Related Products</strong><span id="relatedCount" style="color:#6b7280;font-size:0.84rem;"></span></div>
       <div class="grid" id="relatedGrid" style="padding:0;"></div>
     </div>
 
@@ -345,63 +191,46 @@
     </div>
   </div>
 
-  <div class="modal" id="cartModal">
-    <div class="modal-box">
-      <div class="detail-row" style="margin-bottom:8px;"><strong>Your Cart</strong><button class="pill-btn" onclick="closeModal('cartModal')">Close</button></div>
-      <div id="cartItems"></div>
-      <div class="detail-row" style="margin-top:12px;">
-        <strong>Total: ₹<span id="cartTotal">0</span></strong>
-        <button class="btn-wa" style="flex:0 0 auto;padding:8px 14px;" onclick="orderCartWhatsApp()">WhatsApp Order</button>
-      </div>
-    </div>
-  </div>
+  <div class="modal" id="cartModal"><div class="modal-box"><div class="detail-row" style="margin-bottom:8px;"><strong>Your Cart</strong><button class="pill-btn" onclick="closeModal('cartModal')">Close</button></div><div id="cartItems"></div><div class="detail-row" style="margin-top:12px;"><strong>Total: ₹<span id="cartTotal">0</span></strong><button class="btn-wa" style="flex:0 0 auto;padding:8px 14px;" onclick="orderCartWhatsApp()">WhatsApp Order</button></div></div></div>
 
   <div class="modal" id="qrModal">
     <div class="modal-box" style="text-align:center;">
       <div class="detail-row" style="margin-bottom:8px;"><strong>Catalogue QR</strong><button class="pill-btn" onclick="closeModal('qrModal')">Close</button></div>
-      <img id="qrImg" width="210" height="210" alt="QR" />
-      <p id="qrUrl" style="font-size:0.8rem;color:#6b7280;word-break:break-all;"></p>
+      <img id="qrImg" width="210" height="210" alt="QR" style="border-radius:8px;border:1px solid var(--border);padding:6px;background:#fff;" />
+      <div class="qr-share-box">
+        <p class="qr-share-title">Share QR with friends</p>
+        <p class="qr-share-sub" id="qrUrl"></p>
+        <div class="qr-share-actions">
+          <button class="btn-wa" style="padding:8px 12px;font-size:0.84rem;" onclick="shareQRWhatsApp()">WhatsApp Share</button>
+          <button class="pill-btn" onclick="copyQRLink()">Copy Link</button>
+          <button class="pill-btn" onclick="nativeShareQR()">More</button>
+        </div>
+      </div>
     </div>
   </div>
 
-  <div class="modal" id="zoomModal">
-    <div class="modal-box">
-      <div class="detail-row" style="margin-bottom:8px;"><strong>Preview</strong><button class="pill-btn" onclick="closeModal('zoomModal')">Close</button></div>
-      <img id="zoomImg" style="width:100%;border-radius:8px;" alt="Zoom" />
-    </div>
-  </div>
-
-  <div class="modal" id="loginModal">
-    <div class="modal-box">
-      <h3 style="margin-top:0;">Admin Login</h3>
-      <form id="loginForm" class="stack">
-        <input id="adminPass" type="password" placeholder="Enter password (babu123)" required />
-        <button class="btn-wa" type="submit">Unlock Admin</button>
-      </form>
-    </div>
-  </div>
+  <div class="modal" id="zoomModal"><div class="modal-box"><div class="detail-row" style="margin-bottom:8px;"><strong>Preview</strong><button class="pill-btn" onclick="closeModal('zoomModal')">Close</button></div><img id="zoomImg" style="width:100%;border-radius:8px;" alt="Zoom" /></div></div>
+  <div class="modal" id="loginModal"><div class="modal-box"><h3 style="margin-top:0;">Shopkeeper Admin Login</h3><form id="loginForm" class="stack"><input id="adminPass" type="password" placeholder="Enter admin password" required /><button class="btn-wa" type="submit">Unlock Admin</button></form></div></div>
 
   <script>
     const params = new URLSearchParams(location.search);
     const SHOP_ID = params.get("shop") || "babus-restaurant";
+    const IS_ADMIN_LINK = params.get("admin") === "1";
     const ADMIN_PASS = "babu123";
     const WHATSAPP_NUMBER = "917889526711";
-    const STORAGE_KEY = `babus_20_menu_${SHOP_ID}`;
+    const STORAGE_KEY = `babus_meesho_clean_${SHOP_ID}`;
 
     const PHOTO_POOL = [
-      "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=800&q=70",
-      "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=800&q=70",
-      "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=800&q=70",
-      "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=70",
-      "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=800&q=70",
-      "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=70"
+      "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=700&q=70",
+      "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=700&q=70",
+      "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=700&q=70",
+      "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=700&q=70"
     ];
 
     const CATS = ["Biryani", "Starters", "Curries", "Breads", "Drinks"];
     const SAMPLE_20 = Array.from({ length: 20 }, (_, i) => {
       const n = i + 1;
       const cat = CATS[i % CATS.length];
-      const imgs = [0, 1, 2, 3].map(k => PHOTO_POOL[(i + k) % PHOTO_POOL.length]);
       return {
         id: n,
         name: `${cat} Special #${n}`,
@@ -409,20 +238,52 @@
         category: cat,
         available: n % 6 !== 0,
         description: `Freshly prepared ${cat.toLowerCase()} item #${n} from Babu's Restaurant.`,
-        images: imgs
+        images: [0, 1, 2, 3].map(k => PHOTO_POOL[(i + k) % PHOTO_POOL.length])
       };
     });
 
     let items = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || SAMPLE_20;
-    let cart = [];
-    let selectedCat = "All";
-    let currentItem = null;
-    let currentImgIdx = 0;
-    let adminAuthed = false;
+    let draftImgs = [...PHOTO_POOL];
+    let cart = [], selectedCat = "All", currentItem = null, currentImgIdx = 0, adminAuthed = false;
 
-    const save = () => localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    function getCustomerShareURL() {
+      return `${location.origin}${location.pathname}?shop=${encodeURIComponent(SHOP_ID)}`;
+    }
+
+    const save = () => {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(items)); }
+      catch { alert("Phone storage full! Kam photos ya choti photos use karein."); }
+    };
     const openModal = id => document.getElementById(id).classList.add("open");
     const closeModal = id => document.getElementById(id).classList.remove("open");
+
+    function compressFile(file, cb) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const maxW = 640;
+          const scale = Math.min(1, maxW / img.width);
+          const canvas = document.createElement("canvas");
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+          cb(canvas.toDataURL("image/jpeg", 0.65));
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function renderDraftPreviews() {
+      for (let i = 0; i < 4; i++) document.getElementById(`prev${i}`).src = draftImgs[i] || PHOTO_POOL[i];
+    }
+
+    function pickGalleryPhoto(slotIdx, input) {
+      const file = input.files?.[0];
+      if (!file) return;
+      compressFile(file, dataUrl => { draftImgs[slotIdx] = dataUrl; renderDraftPreviews(); });
+    }
 
     function getImgs(item) {
       const arr = Array.isArray(item.images) ? item.images.filter(Boolean) : [];
@@ -446,194 +307,156 @@
     function cardHTML(i) {
       const imgs = getImgs(i);
       const ok = i.available !== false;
-      return `
-        <article class="card" onclick="openDetail(${i.id})">
-          <img src="${imgs[0]}" alt="${i.name}" />
-          <div class="card-body">
-            <span class="badge ${ok ? "ok" : "out"}">${ok ? "Available" : "Out of Stock"}</span>
-            <p class="title">${i.name}</p>
-            <div class="price">₹${i.price}</div>
-          </div>
-        </article>
-      `;
+      return `<article class="card" onclick="openDetail(${i.id})"><img src="${imgs[0]}" alt="${i.name}" /><div class="card-body"><span class="badge ${ok ? "ok" : "out"}">${ok ? "Available" : "Out of Stock"}</span><p class="title">${i.name}</p><div class="price">₹${i.price}</div></div></article>`;
     }
 
     function renderGrid() {
       const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const list = items.filter(i =>
-        (selectedCat === "All" || i.category === selectedCat) &&
-        (!q || i.name.toLowerCase().includes(q) || (i.description || "").toLowerCase().includes(q))
-      );
+      const list = items.filter(i => (selectedCat === "All" || i.category === selectedCat) && (!q || i.name.toLowerCase().includes(q) || (i.description || "").toLowerCase().includes(q)));
       document.getElementById("grid").innerHTML = list.map(cardHTML).join("") || `<p>No dishes found.</p>`;
     }
 
-    function renderGallery() {
-      const imgs = getImgs(currentItem);
-      document.getElementById("dImg").src = imgs[currentImgIdx] || imgs[0];
-      document.getElementById("imgCounter").textContent = `Image ${currentImgIdx + 1} of 4`;
-      document.getElementById("thumbsRow").innerHTML = imgs.map((url, idx) => `
-        <img class="thumb ${idx === currentImgIdx ? "active" : ""}" src="${url}" onclick="selectImg(${idx})" alt="Thumb ${idx + 1}" />
-      `).join("");
+    function syncCarouselIndicators() {
+      document.getElementById("imgCounter").textContent = `Slide ${currentImgIdx + 1} of 4`;
+      document.querySelectorAll("#dotsBar .dot").forEach((d, i) => d.classList.toggle("active", i === currentImgIdx));
+      document.querySelectorAll("#thumbsRow .thumb").forEach((t, i) => t.classList.toggle("active", i === currentImgIdx));
     }
 
-    function selectImg(idx) {
-      currentImgIdx = idx;
-      renderGallery();
+    function goToSlide(idx, smooth = true) {
+      currentImgIdx = Math.max(0, Math.min(3, idx));
+      const track = document.getElementById("carouselTrack");
+      track.scrollTo({ left: currentImgIdx * track.clientWidth, behavior: smooth ? "smooth" : "auto" });
+      syncCarouselIndicators();
     }
+
+    function renderCarousel() {
+      const imgs = getImgs(currentItem);
+      const track = document.getElementById("carouselTrack");
+      track.innerHTML = imgs.map((url, idx) => `
+        <div class="slide">
+          <img src="${url}" alt="${currentItem.name} ${idx + 1}" onclick="zoomSlide(${idx})" />
+          <span class="zoom-tag">Tap to zoom</span>
+        </div>
+      `).join("");
+
+      document.getElementById("dotsBar").innerHTML = imgs.map((_, idx) => `
+        <button class="dot ${idx === 0 ? "active" : ""}" onclick="goToSlide(${idx})" aria-label="Slide ${idx + 1}"></button>
+      `).join("");
+
+      document.getElementById("thumbsRow").innerHTML = imgs.map((url, idx) => `
+        <img class="thumb ${idx === 0 ? "active" : ""}" src="${url}" onclick="goToSlide(${idx})" alt="Thumb ${idx + 1}" />
+      `).join("");
+
+      currentImgIdx = 0;
+      track.scrollLeft = 0;
+      syncCarouselIndicators();
+    }
+
+    document.getElementById("carouselTrack").addEventListener("scroll", e => {
+      const w = e.target.clientWidth || 1;
+      const next = Math.round(e.target.scrollLeft / w);
+      if (next !== currentImgIdx && next >= 0 && next < 4) {
+        currentImgIdx = next;
+        syncCarouselIndicators();
+      }
+    }, { passive: true });
 
     function openDetail(id) {
       const item = items.find(i => i.id === id);
       if (!item) return;
       currentItem = item;
-      currentImgIdx = 0;
-
       document.getElementById("catalogView").style.display = "none";
       document.getElementById("detailView").style.display = "block";
       document.getElementById("dName").textContent = item.name;
       document.getElementById("dPrice").textContent = `₹${item.price}`;
       document.getElementById("dCat").textContent = item.category;
       document.getElementById("dDesc").textContent = item.description || "";
-
       const ok = item.available !== false;
       const badge = document.getElementById("dBadge");
       badge.textContent = ok ? "Available" : "Out of Stock";
       badge.className = "badge " + (ok ? "ok" : "out");
-
       const btn = document.getElementById("detailOrderBtn");
       btn.textContent = ok ? "WhatsApp Order" : "Out of Stock";
       btn.className = ok ? "btn-wa" : "btn-out";
       btn.disabled = !ok;
-
-      renderGallery();
-
-      const related = items.filter(i => i.id !== id && i.category === item.category);
-      const fallback = items.filter(i => i.id !== id && i.category !== item.category);
-      const relList = [...related, ...fallback].slice(0, 6);
-      document.getElementById("relatedCount").textContent = `${relList.length} items`;
-      document.getElementById("relatedGrid").innerHTML = relList.map(cardHTML).join("");
+      renderCarousel();
+      const related = [...items.filter(i => i.id !== id && i.category === item.category), ...items.filter(i => i.id !== id && i.category !== item.category)].slice(0, 6);
+      document.getElementById("relatedCount").textContent = `${related.length} items`;
+      document.getElementById("relatedGrid").innerHTML = related.map(cardHTML).join("");
       window.scrollTo(0, 0);
     }
 
-    function backToCatalog() {
-      document.getElementById("detailView").style.display = "none";
-      document.getElementById("catalogView").style.display = "block";
-    }
-
-    function zoomCurrent() {
-      if (!currentItem) return;
-      document.getElementById("zoomImg").src = getImgs(currentItem)[currentImgIdx];
-      openModal("zoomModal");
-    }
-
+    function backToCatalog() { document.getElementById("detailView").style.display = "none"; document.getElementById("catalogView").style.display = "block"; }
+    function zoomSlide(idx) { if (!currentItem) return; document.getElementById("zoomImg").src = getImgs(currentItem)[idx]; openModal("zoomModal"); }
     function shareCurrentImageWhatsApp() {
       if (!currentItem) return;
-      const imgUrl = getImgs(currentItem)[currentImgIdx];
-      const msg = encodeURIComponent(`${currentItem.name} (₹${currentItem.price}) - Image ${currentImgIdx + 1}\n${imgUrl}\n${location.href}`);
+      const msg = encodeURIComponent(`${currentItem.name} (₹${currentItem.price}) - Photo ${currentImgIdx + 1}\n${getCustomerShareURL()}`);
       window.open(`https://wa.me/?text=${msg}`, "_blank");
     }
-
-    function updateCartBadges() {
-      const count = cart.reduce((s, c) => s + c.qty, 0);
-      document.getElementById("cartCount").textContent = count;
-      document.getElementById("cartCountDetail").textContent = count;
-    }
-
+    function updateCartBadges() { const c = cart.reduce((s, x) => s + x.qty, 0); document.getElementById("cartCount").textContent = c; document.getElementById("cartCountDetail").textContent = c; }
     function addCurrentToCart() {
       if (!currentItem) return;
-      const found = cart.find(c => c.id === currentItem.id);
-      if (found) found.qty += 1;
-      else cart.push({ ...currentItem, qty: 1 });
-      updateCartBadges();
-      alert("Added to cart");
+      const f = cart.find(c => c.id === currentItem.id);
+      if (f) f.qty += 1; else cart.push({ ...currentItem, qty: 1 });
+      updateCartBadges(); alert("Added to cart");
     }
-
     function openCart() {
-      const total = cart.reduce((s, c) => s + c.qty * Number(c.price), 0);
-      document.getElementById("cartTotal").textContent = total;
-      document.getElementById("cartItems").innerHTML = cart.map(c => `
-        <div class="row-item"><span>${c.name} × ${c.qty}</span><strong>₹${c.qty * Number(c.price)}</strong></div>
-      `).join("") || `<p style="color:#6b7280;">Cart is empty.</p>`;
+      document.getElementById("cartTotal").textContent = cart.reduce((s, c) => s + c.qty * Number(c.price), 0);
+      document.getElementById("cartItems").innerHTML = cart.map(c => `<div class="row-item"><span>${c.name} × ${c.qty}</span><strong>₹${c.qty * Number(c.price)}</strong></div>`).join("") || `<p style="color:#6b7280;">Cart is empty.</p>`;
       openModal("cartModal");
     }
-
-    function orderCurrentWhatsApp() {
-      if (!currentItem || currentItem.available === false) return;
-      const msg = encodeURIComponent(`Order from ${SHOP_ID}:\n- ${currentItem.name} (₹${currentItem.price})`);
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank");
-    }
-
+    function orderCurrentWhatsApp() { if (!currentItem || currentItem.available === false) return; window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Order from ${SHOP_ID}:\n- ${currentItem.name} (₹${currentItem.price})`)}`, "_blank"); }
     function orderCartWhatsApp() {
       if (!cart.length) return;
       const lines = cart.map(c => `- ${c.name} x${c.qty} (₹${c.qty * Number(c.price)})`);
       const total = cart.reduce((s, c) => s + c.qty * Number(c.price), 0);
-      const msg = encodeURIComponent(`Order from ${SHOP_ID}:\n${lines.join("\n")}\nTotal: ₹${total}`);
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank");
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Order from ${SHOP_ID}:\n${lines.join("\n")}\nTotal: ₹${total}`)}`, "_blank");
     }
 
     function openQR() {
-      const url = `${location.origin}${location.pathname}?shop=${encodeURIComponent(SHOP_ID)}`;
+      const url = getCustomerShareURL();
       document.getElementById("qrImg").src = `https://api.qrserver.com/v1/create-qr-code/?size=210x210&data=${encodeURIComponent(url)}`;
       document.getElementById("qrUrl").textContent = url;
       openModal("qrModal");
     }
+    function shareQRWhatsApp() {
+      const url = getCustomerShareURL();
+      window.open(`https://wa.me/?text=${encodeURIComponent(`Babu's Restaurant menu dekhein: ${url}`)}`, "_blank");
+    }
+    function copyQRLink() {
+      const url = getCustomerShareURL();
+      navigator.clipboard?.writeText(url).then(() => alert("Link copied!")).catch(() => prompt("Copy link:", url));
+    }
+    async function nativeShareQR() {
+      const url = getCustomerShareURL();
+      if (navigator.share) {
+        try { await navigator.share({ title: "Babu's Restaurant", text: "Menu dekhein", url }); } catch {}
+      } else copyQRLink();
+    }
 
     function toggleAdmin() {
+      if (!IS_ADMIN_LINK) return;
       if (!adminAuthed) return openModal("loginModal");
       const p = document.getElementById("adminPanel");
       p.style.display = p.style.display === "block" ? "none" : "block";
-      renderAdminList();
+      renderAdminList(); renderDraftPreviews();
     }
-
-    function resetForm() {
-      document.getElementById("editId").value = "";
-      document.getElementById("dishForm").reset();
-      document.getElementById("saveDishBtn").textContent = "Save Dish";
-    }
-
+    function resetForm() { document.getElementById("editId").value = ""; document.getElementById("dishForm").reset(); draftImgs = [...PHOTO_POOL]; renderDraftPreviews(); document.getElementById("saveDishBtn").textContent = "Save Dish"; }
     function editDish(id) {
-      const item = items.find(i => i.id === id);
-      if (!item) return;
-      const imgs = getImgs(item);
-      document.getElementById("editId").value = item.id;
-      document.getElementById("pName").value = item.name;
-      document.getElementById("pPrice").value = item.price;
-      document.getElementById("pCat").value = item.category;
-      document.getElementById("pAvail").value = String(item.available !== false);
-      document.getElementById("img1").value = imgs[0] || "";
-      document.getElementById("img2").value = imgs[1] || "";
-      document.getElementById("img3").value = imgs[2] || "";
-      document.getElementById("img4").value = imgs[3] || "";
-      document.getElementById("pDesc").value = item.description || "";
+      const item = items.find(i => i.id === id); if (!item) return;
+      draftImgs = getImgs(item);
+      document.getElementById("editId").value = item.id; document.getElementById("pName").value = item.name; document.getElementById("pPrice").value = item.price;
+      document.getElementById("pCat").value = item.category; document.getElementById("pAvail").value = String(item.available !== false); document.getElementById("pDesc").value = item.description || "";
       document.getElementById("saveDishBtn").textContent = "Update Dish";
-      document.getElementById("adminPanel").scrollIntoView({ behavior: "smooth" });
+      renderDraftPreviews(); document.getElementById("adminPanel").scrollIntoView({ behavior: "smooth" });
     }
-
-    function deleteDish(id) {
-      items = items.filter(i => i.id !== id);
-      save(); renderCats(); renderGrid(); renderAdminList();
-    }
-
+    function deleteDish(id) { items = items.filter(i => i.id !== id); save(); renderCats(); renderGrid(); renderAdminList(); }
     function renderAdminList() {
-      document.getElementById("adminList").innerHTML = items.map(i => `
-        <div class="admin-item">
-          <div><strong>${i.name}</strong> — ₹${i.price} <span style="color:#6b7280;">(${i.category})</span></div>
-          <div style="display:flex;gap:6px;">
-            <button class="pill-btn" onclick="editDish(${i.id})">Edit</button>
-            <button class="pill-btn" onclick="deleteDish(${i.id})">Delete</button>
-          </div>
-        </div>
-      `).join("");
+      document.getElementById("adminList").innerHTML = items.map(i => `<div class="admin-item"><div><strong>${i.name}</strong> — ₹${i.price}</div><div style="display:flex;gap:6px;"><button class="pill-btn" onclick="editDish(${i.id})">Edit</button><button class="pill-btn" onclick="deleteDish(${i.id})">Delete</button></div></div>`).join("");
     }
-
     document.getElementById("dishForm").addEventListener("submit", e => {
       e.preventDefault();
       const editId = document.getElementById("editId").value;
-      const imgs = [
-        document.getElementById("img1").value.trim(),
-        document.getElementById("img2").value.trim(),
-        document.getElementById("img3").value.trim(),
-        document.getElementById("img4").value.trim()
-      ];
       const payload = {
         id: editId ? Number(editId) : Date.now(),
         name: document.getElementById("pName").value.trim(),
@@ -641,30 +464,24 @@
         category: document.getElementById("pCat").value.trim() || "General",
         available: document.getElementById("pAvail").value === "true",
         description: document.getElementById("pDesc").value.trim(),
-        images: imgs
+        images: [...draftImgs]
       };
-      if (editId) {
-        items = items.map(i => i.id === Number(editId) ? payload : i);
-      } else {
-        items.unshift(payload);
-      }
+      items = editId ? items.map(i => i.id === Number(editId) ? payload : i) : [payload, ...items];
       save(); resetForm(); renderCats(); renderGrid(); renderAdminList();
     });
-
     document.getElementById("loginForm").addEventListener("submit", e => {
       e.preventDefault();
-      if (document.getElementById("adminPass").value === ADMIN_PASS) {
-        adminAuthed = true;
-        closeModal("loginModal");
-        document.getElementById("adminPanel").style.display = "block";
-        renderAdminList();
-      } else alert("Wrong password");
+      if (document.getElementById("adminPass").value === ADMIN_PASS) { adminAuthed = true; closeModal("loginModal"); document.getElementById("adminPanel").style.display = "block"; renderAdminList(); renderDraftPreviews(); }
+      else alert("Wrong password");
     });
-
     document.getElementById("searchInput").oninput = renderGrid;
-    renderCats();
-    renderGrid();
-    updateCartBadges();
+
+    if (IS_ADMIN_LINK) {
+      document.getElementById("adminBtn").style.display = "inline-block";
+      openModal("loginModal");
+    }
+
+    renderCats(); renderGrid(); updateCartBadges();
   </script>
 </body>
 </html>
