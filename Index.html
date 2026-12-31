@@ -1,1 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Babu's Restaurant — Catalogue</title>
+  <style>
+    :root{--primary:#9f2089;--bg:#f8f8f8;--card:#fff;--text:#222;--muted:#666;--ok:#15803d;--out:#b91c1c}
+    *{box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif}
+    body{margin:0;background:var(--bg);color:var(--text)}
+    header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #e5e7eb;padding:10px 12px}
+    .top-row{display:flex;gap:8px;align-items:center;justify-content:space-between}
+    .brand{font-weight:800;font-size:1.05rem;color:var(--primary)}
+    .btn{border:0;border-radius:8px;padding:8px 12px;font-weight:600;cursor:pointer}
+    .btn-primary{background:var(--primary);color:#fff}
+    .btn-wa{background:#16a34a;color:#fff;width:100%;padding:11px;font-size:1rem}
+    .btn-share-friend{background:#16a34a;color:#fff}
+    .btn-light{background:#f1f5f9;color:#111}
+    .cart-btn{position:relative}
+    .cart-badge{position:absolute;top:-6px;right:-6px;background:#16a34a;color:#fff;font-size:.7rem;font-weight:800;min-width:18px;height:18px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;padding:0 4px}
+    .search{width:100%;margin-top:8px;padding:10px 12px;border:1px solid #d1d5db;border-radius:8px;font-size:.95rem}
+    .cats{display:flex;gap:6px;overflow-x:auto;padding:10px 12px;background:#fff;border-bottom:1px solid #eee}
+    .chip{white-space:nowrap;padding:6px 12px;border-radius:999px;border:1px solid #ddd;background:#fff;font-size:.85rem;cursor:pointer}
+    .chip.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:12px}
+    @media (min-width:768px){.grid{grid-template-columns:repeat(4,1fr);max-width:1100px;margin:auto}}
+    .card{background:var(--card);border-radius:10px;overflow:hidden;border:1px solid #ececec;display:flex;flex-direction:column;cursor:pointer}
+    .card img{width:100%;height:140px;object-fit:cover;background:#eee;display:block}
+    .card-body{padding:10px;display:flex;flex-direction:column;gap:5px;flex:1}
+    .title{font-weight:700;font-size:.92rem;line-height:1.25}
+    .price{font-weight:800;font-size:1rem}
+    .badge{font-size:.72rem;font-weight:700;display:inline-block;padding:2px 7px;border-radius:6px;width:fit-content}
+    .in{background:#dcfce7;color:var(--ok)}.out{background:#fee2e2;color:var(--out)}
 
+    .modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:14px;z-index:50}
+    .modal.open{display:flex}
+    .sheet{background:#fff;border-radius:14px;width:100%;max-width:540px;max-height:90vh;overflow-y:auto;padding:16px}
+    #detailModal{padding:0;align-items:flex-end}
+    #detailModal .sheet{padding:0;max-width:540px;width:100%;height:94vh;max-height:94vh;border-radius:18px 18px 0 0;background:#f4f5f7;display:flex;flex-direction:column;overflow:hidden}
+    .mp-top{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:#fff;border-bottom:1px solid #eceef2}
+    .mp-icon-btn{border:1px solid #e2e8f0;background:#fff;color:#111827;border-radius:999px;padding:6px 12px;font-size:.85rem;font-weight:600;cursor:pointer}
+    .mp-scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:12px}
+    .mp-gallery{background:#fff;padding-bottom:10px}
+    .main-img-wrap{position:relative;cursor:zoom-in;background:#f3f4f6}
+    .main-img-wrap img{width:100%;height:300px;object-fit:cover;display:block}
+    .zoom-hint{position:absolute;bottom:10px;right:10px;background:rgba(0,0,0,.6);color:#fff;font-size:.72rem;padding:3px 8px;border-radius:6px;pointer-events:none}
+    .mp-dots{display:flex;justify-content:center;gap:6px;margin-top:8px}
+    .mp-dot{width:7px;height:7px;border-radius:999px;background:#cbd5e1;border:0;padding:0;cursor:pointer}
+    .mp-dot.active{width:18px;background:var(--primary)}
+    .thumbs{display:flex;gap:8px;padding:8px 14px 2px;overflow-x:auto}
+    .thumbs img{width:58px;height:58px;object-fit:cover;border-radius:8px;border:2px solid transparent;cursor:pointer;background:#eee;flex-shrink:0}
+    .thumbs img.active{border-color:var(--primary)}
+    .mp-card{background:#fff;padding:14px;margin-bottom:8px}
+    .mp-title{margin:0 0 6px;font-size:1.08rem;font-weight:700;color:#111827}
+    .mp-price-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+    .mp-price-left{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .mp-price{font-size:1.35rem;font-weight:800;color:#111827}
+    .mp-cat{font-size:.78rem;font-weight:600;color:var(--primary);background:#fdf2f8;padding:3px 9px;border-radius:999px}
+    .mp-inline-share{border:1.5px solid #16a34a;background:#f0fdf4;color:#15803d;border-radius:8px;padding:6px 11px;font-size:.82rem;font-weight:700;cursor:pointer;white-space:nowrap}
+    .mp-desc{margin:10px 0 0;font-size:.9rem;line-height:1.5;color:#4b5563}
+    .mp-sec-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+    .mp-sec-title{font-size:.98rem;font-weight:800;color:#111827}
+    .mp-sec-count{font-size:.78rem;color:#6b7280}
+    .related-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+    .rel-card{border:1px solid #eceef2;border-radius:10px;overflow:hidden;background:#fff;cursor:pointer}
+    .rel-card img{width:100%;height:128px;object-fit:cover;display:block;background:#eee}
+    .rel-body{padding:8px}.rel-name{font-size:.84rem;font-weight:600;color:#111827;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rel-price{font-size:.92rem;font-weight:800;margin-top:3px;color:#111827}
+    .mp-bottom-bar{position:sticky;bottom:0;z-index:10;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:10px 14px;background:#fff;border-top:1px solid #e5e7eb;box-shadow:0 -4px 14px rgba(0,0,0,.06)}
+    .mp-btn-cart{width:100%;height:46px;border:1.5px solid var(--primary);background:#fff;color:var(--primary);border-radius:10px;padding:0 12px;font-weight:700;font-size:.94rem;cursor:pointer;white-space:nowrap}
+    .mp-btn-wa-order{width:100%;height:46px;border:0;background:#16a34a;color:#fff;border-radius:10px;padding:0 12px;font-weight:700;font-size:.94rem;cursor:pointer;white-space:nowrap}
+    .mp-btn-cart:disabled,.mp-btn-wa-order:disabled{opacity:.5;cursor:not-allowed}
+
+    .cart-summary-box{position:sticky;top:0;z-index:2;background:#fff;padding:10px 0;border-bottom:1px solid #e5e7eb;margin-bottom:10px}
+    .cart-scroll-list{max-height:58vh;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-right:2px}
+    .cart-item-row{display:flex;gap:10px;align-items:flex-start;padding:10px;border:1px solid #e5e7eb;border-radius:10px;background:#fff;margin-bottom:10px}
+    .cart-select-chk{width:18px;height:18px;margin-top:26px;accent-color:var(--primary);cursor:pointer;flex:0 0 auto}
+    .cart-thumb{width:76px;height:76px;object-fit:cover;border-radius:8px;border:1px solid #e5e7eb;flex:0 0 76px;cursor:pointer;background:#f3f4f6}
+    .cart-meta{flex:1;min-width:0}
+    .cart-title{font-weight:700;font-size:.92rem;color:#111827;margin-bottom:2px}
+    .cart-price{font-weight:800;color:var(--primary);font-size:.92rem;margin-bottom:6px}
+    .cart-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+    .cart-del-btn{border:0;background:#fee2e2;color:#b91c1c;border-radius:6px;padding:4px 8px;font-size:.78rem;font-weight:700;cursor:pointer}
+    .qty-box{display:flex;align-items:center;gap:6px}.qty-btn{width:28px;height:28px;border-radius:6px;border:1px solid #cbd5e1;background:#fff;font-weight:700;cursor:pointer}
+    .preview-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
+    .preview-box{position:relative}.preview-box img{width:100%;height:64px;object-fit:cover;border-radius:6px;border:1px solid #ddd;display:block}
+    .preview-del{position:absolute;top:2px;right:2px;background:rgba(0,0,0,.7);color:#fff;border:0;border-radius:50%;width:20px;height:20px;font-size:12px;line-height:1;cursor:pointer}
+    input,select,textarea{width:100%;padding:9px;border:1px solid #cbd5e1;border-radius:8px;margin-bottom:8px;font-size:.92rem}
+    .admin-item,.order-card{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px;border:1px solid #e5e7eb;border-radius:8px;margin-bottom:8px;background:#fff}
+    .admin-shell{max-width:720px;margin:16px auto;background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:16px}
+    .inactive-box{max-width:480px;margin:60px auto;background:#fff;padding:24px;border-radius:14px;text-align:center;border:1px solid #e5e7eb}
+    .qr-box{text-align:center;padding:12px}
+    .qr-open-link{display:inline-block;margin:8px 0 10px;padding:10px 16px;background:var(--primary);color:#fff;text-decoration:none;border-radius:8px;font-weight:700}
+    #lightboxModal{background:rgba(0,0,0,.92);z-index:100}#lightboxModal img{max-width:96vw;max-height:85vh;object-fit:contain;border-radius:8px}
+    .lb-close{position:fixed;top:14px;right:14px;background:#fff;color:#111;border:0;border-radius:50%;width:36px;height:36px;font-size:18px;font-weight:700;cursor:pointer;z-index:102}
+    .lb-nav{position:fixed;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.9);color:#111;border:0;border-radius:50%;width:42px;height:42px;font-size:22px;font-weight:700;cursor:pointer;z-index:102}
+    .lb-prev{left:12px}.lb-next{right:12px}
+    .lb-counter{position:fixed;top:18px;left:16px;color:#fff;font-size:.9rem;font-weight:700;background:rgba(0,0,0,.55);padding:5px 10px;border-radius:999px;z-index:102}
+    .lb-thumbs{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:8px;padding:8px 10px;background:rgba(0,0,0,.65);border-radius:12px;max-width:92vw;overflow-x:auto;z-index:102}
+    .lb-thumbs img{width:52px;height:52px;object-fit:cover;border-radius:8px;border:2px solid transparent;cursor:pointer;opacity:.7}.lb-thumbs img.active{border-color:#fff;opacity:1}
+  </style>
+</head>
+<body>
+  <div id="inactiveScreen" class="inactive-box" style="display:none">
+    <h2 style="margin-top:0;color:#b91c1c">Catalogue Inactive</h2>
+    <p style="color:var(--muted)">Yeh store abhi inactive hai. Kripya admin se sampark karein.</p>
+  </div>
+
+  <div id="appShell">
+    <header>
+      <div class="top-row">
+        <div class="brand" id="brandName">Babu's Restaurant</div>
+        <div style="display:flex;gap:6px;align-items:center">
+          <button id="cartBtn" class="btn btn-light cart-btn" onclick="openCart()">Cart <span id="cartCount" class="cart-badge">0</span></button>
+          <button id="qrBtn" class="btn btn-light" onclick="openQR()">QR</button>
+          <button id="ordersBtn" class="btn btn-light" style="display:none" onclick="openOrdersModal()">Orders (<span id="ordersCount">0</span>)</button>
+          <button id="adminBtn" class="btn btn-primary" style="display:none" onclick="openAdminGate()">Admin</button>
+        </div>
+      </div>
+      <input id="searchInput" class="search" placeholder="Search dishes, biryani, snacks..." oninput="render()" />
+    </header>
+
+    <div class="cats" id="catsBar"></div>
+    <main class="grid" id="grid"></main>
+
+    <section id="adminPanelView" class="admin-shell" style="display:none">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <h3 style="margin:0">Shopkeeper Admin Panel</h3>
+        <button class="btn btn-light" onclick="openOrdersModal()">Orders (<span id="ordersCountPanel">0</span>)</button>
+      </div>
+      <hr style="border:0;border-top:1px solid #eee;margin:12px 0" />
+      <input type="hidden" id="editId" />
+      <input id="pName" placeholder="Product Name" />
+      <input id="pPrice" type="number" placeholder="Price (INR)" />
+      <input id="pCat" placeholder="Category (e.g. Biryani, Starters)" />
+      <label style="font-size:.85rem;font-weight:600;display:block;margin-bottom:4px">Product Images (Max 4 — HD URLs recommended):</label>
+      <div style="display:flex;gap:6px;margin-bottom:6px">
+        <input id="pImgUrl" placeholder="Paste HD Image URL (R2 / CDN)" style="margin-bottom:0" />
+        <button type="button" class="btn btn-light" onclick="addImageUrl()" style="white-space:nowrap">Add</button>
+      </div>
+      <input id="pImgFile" type="file" accept="image/*" multiple onchange="handleFiles(this)" />
+      <div id="imgPreviewGrid" class="preview-grid"></div>
+      <textarea id="pDesc" placeholder="Description"></textarea>
+      <select id="pStock">
+        <option value="true">Available</option>
+        <option value="false">Out of Stock</option>
+      </select>
+      <button class="btn btn-primary" style="width:100%;margin-bottom:12px" onclick="saveProduct()">Save Product</button>
+      <h4>Manage Products</h4>
+      <div id="adminList"></div>
+    </section>
+  </div>
+
+  <div class="modal" id="detailModal" onclick="if(event.target===this)closeModal('detailModal')"><div class="sheet" id="detailBody"></div></div>
+
+  <div class="modal" id="cartModal" onclick="if(event.target===this)closeModal('cartModal')">
+    <div class="sheet">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <h3 style="margin:0">Your Cart</h3>
+        <button class="btn btn-light" onclick="closeModal('cartModal')">Close</button>
+      </div>
+      <div id="cartItems"></div>
+      <div id="cartFooter"></div>
+    </div>
+  </div>
+
+  <div class="modal" id="ordersModal" onclick="if(event.target===this)closeModal('ordersModal')">
+    <div class="sheet">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <h3 style="margin:0">Orders</h3>
+        <button class="btn btn-light" onclick="closeModal('ordersModal')">Close</button>
+      </div>
+      <div id="ordersList"></div>
+    </div>
+  </div>
+
+  <div class="modal" id="lightboxModal" onclick="if(event.target===this)closeModal('lightboxModal')">
+    <div class="lb-counter" id="lbCounter">1 / 1</div>
+    <button type="button" class="lb-close" onclick="closeModal('lightboxModal')">×</button>
+    <button type="button" class="lb-nav lb-prev" onclick="event.stopPropagation();stepLightbox(-1)">‹</button>
+    <img id="lightboxImg" alt="Full view" />
+    <button type="button" class="lb-nav lb-next" onclick="event.stopPropagation();stepLightbox(1)">›</button>
+    <div class="lb-thumbs" id="lbThumbs" onclick="event.stopPropagation()"></div>
+  </div>
+
+  <div class="modal" id="qrModal" onclick="if(event.target===this)closeModal('qrModal')">
+    <div class="sheet qr-box">
+      <h3>Scan Catalogue QR</h3>
+      <img id="qrImg" alt="QR Code" style="width:220px;height:220px;margin:auto;display:block" />
+      <p id="qrLink" style="word-break:break-all;font-size:.82rem;color:var(--muted)"></p>
+      <a id="qrOpenBtn" class="qr-open-link" href="#" target="_blank" rel="noopener noreferrer">Open Website</a>
+      <div><button class="btn btn-light" onclick="closeModal('qrModal')">Close</button></div>
+    </div>
+  </div>
+
+  <div class="modal" id="loginModal" onclick="if(event.target===this)closeModal('loginModal')">
+    <div class="sheet">
+      <h3>Admin Login</h3>
+      <p style="font-size:.85rem;color:var(--muted)">Default password: <b>babu123</b></p>
+      <input id="passInput" type="password" placeholder="Enter Admin Password" />
+      <button class="btn btn-primary" style="width:100%" onclick="loginAdmin()">Login</button>
+    </div>
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = "917889526711";
+    const API_BASE = ""; // Baad mein Cloudflare Worker URL daalein (e.g. https://api.yourdomain.com)
+    const params = new URLSearchParams(location.search);
+    const SHOP_ID = (params.get("shop") || "babus-restaurant").toLowerCase();
+    const IS_ADMIN_QR = params.get("admin") === "1";
+
+    const STORAGE_KEY = `babus_products_${SHOP_ID}_v1`;
+    const CART_KEY = `babus_cart_${SHOP_ID}_v1`;
+    const ORDERS_KEY = `babus_orders_${SHOP_ID}_v1`;
+    const PASS_KEY = `babus_admin_pass_${SHOP_ID}_v1`;
+    const MAX_IMAGES = 4;
+
+    const SAMPLE_PRODUCTS = Array.from({ length: 8 }, (_, i) => {
+      const cats = ["Biryani", "Starters", "Curries", "Breads"];
+      const cat = cats[i % cats.length];
+      return {
+        id: i + 1,
+        name: `${cat} Special #${i + 1}`,
+        price: 120 + i * 25,
+        category: cat,
+        images: [`https://picsum.photos/seed/babu${i + 1}a/800/600`],
+        description: `Freshly prepared ${cat.toLowerCase()} item #${i + 1}.`,
+        available: true
+      };
+    });
+
+    let shopActive = true;
+    let cloudProducts = null;
+    let cloudOrders = null;
+    let adminAuthed = false;
+    let selectedCat = "All", formImages = [], currentDetailImgs = [], lbIndex = 0, lbTouchStartX = 0;
+
+    function getCustomerMenuUrl() {
+      const base = `${location.origin}${location.pathname}`;
+      return `${base}?shop=${encodeURIComponent(SHOP_ID)}&view=customer`;
+    }
+    function getProductImages(p) {
+      if (Array.isArray(p.images) && p.images.length) return p.images;
+      if (p.image) return [p.image];
+      return ["https://picsum.photos/seed/newdish/800/600"];
+    }
+    function getProducts() {
+      if (Array.isArray(cloudProducts)) return cloudProducts;
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) { localStorage.setItem(STORAGE_KEY, JSON.stringify(SAMPLE_PRODUCTS)); return SAMPLE_PRODUCTS; }
+      try { return JSON.parse(raw); } catch { return SAMPLE_PRODUCTS; }
+    }
+    function setProducts(list) { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); }
+    function getCart() { try { return JSON.parse(localStorage.getItem(CART_KEY) || "[]"); } catch { return []; } }
+    function setCart(cart) { localStorage.setItem(CART_KEY, JSON.stringify(cart)); updateCartBadge(); }
+    function getOrders() {
+      if (Array.isArray(cloudOrders)) return cloudOrders;
+      try { return JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]"); } catch { return []; }
+    }
+    function saveOrderLocal(order) {
+      const list = getOrders();
+      list.unshift(order);
+      localStorage.setItem(ORDERS_KEY, JSON.stringify(list));
+      updateOrdersCount();
+    }
+    function updateCartBadge() { document.getElementById("cartCount").textContent = getCart().reduce((s, i) => s + i.qty, 0); }
+    function updateOrdersCount() {
+      const c = getOrders().length;
+      document.getElementById("ordersCount").textContent = c;
+      document.getElementById("ordersCountPanel").textContent = c;
+    }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+    function applyModeUI() {
+      const inactive = !shopActive && !IS_ADMIN_QR;
+      document.getElementById("inactiveScreen").style.display = inactive ? "block" : "none";
+      document.getElementById("appShell").style.display = inactive ? "none" : "block";
+      if (IS_ADMIN_QR) {
+        document.getElementById("grid").style.display = "none";
+        document.getElementById("catsBar").style.display = "none";
+        document.getElementById("searchInput").style.display = "none";
+        document.getElementById("cartBtn").style.display = "none";
+        document.getElementById("qrBtn").style.display = "none";
+        document.getElementById("adminBtn").style.display = "inline-block";
+        document.getElementById("ordersBtn").style.display = adminAuthed ? "inline-block" : "none";
+        document.getElementById("adminPanelView").style.display = adminAuthed ? "block" : "none";
+        if (!adminAuthed) document.getElementById("loginModal").classList.add("open");
+      } else {
+        document.getElementById("adminBtn").style.display = "none";
+        document.getElementById("ordersBtn").style.display = "none";
+        document.getElementById("adminPanelView").style.dis
