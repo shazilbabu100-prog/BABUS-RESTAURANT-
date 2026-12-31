@@ -1,1 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Babu's Restaurant — Digital Catalogue</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --card: #181b22;
+      --muted: #9aa3b2;
+      --text: #f5f7fa;
+      --accent: #ff6b2b;
+      --accent-2: #22c55e;
+      --border: #282d38;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(15, 17, 21, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand { font-weight: 700; font-size: 1.1rem; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    input, select, textarea, button {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.95rem;
+    }
+    button { cursor: pointer; font-weight: 600; }
+    button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    button.green { background: var(--accent-2); border-color: var(--accent-2); color: #08130b; }
+    .cats {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .cat-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 14px;
+      padding: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .card img {
+      width: 100%;
+      height: 165px;
+      object-fit: cover;
+      cursor: zoom-in;
+      background: #111;
+    }
+    .card-body { padding: 12px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .price { font-weight: 700; color: #ff9c70; }
+    .desc { color: var(--muted); font-size: 0.88rem; margin: 0; }
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal.open { display: flex; }
+    .modal-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      max-width: 520px;
+      width: 100%;
+      max-height: 90vh;
+      overflow: auto;
+      padding: 16px;
+    }
+    .panel {
+      margin: 16px;
+      padding: 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: none;
+    }
+    .inactive-box {
+      max-width: 480px;
+      margin: 60px auto;
+      padding: 24px;
+      text-align: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: none;
+    }
+    .stack { display: flex; flex-direction: column; gap: 10px; }
+    .item-row { display: flex; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+    #qrCanvasWrap { display: flex; justify-content: center; padding: 12px 0; }
+  </style>
+</head>
+<body>
+  <div id="inactiveScreen" class="inactive-box">
+    <h2>Catalogue Temporarily Unavailable</h2>
+    <p class="desc">This shop is currently offline. Please try again later.</p>
+  </div>
 
+  <div id="appShell">
+    <header>
+      <div class="brand" id="shopTitle">Babu's Restaurant</div>
+      <div class="controls">
+        <input id="searchInput" type="search" placeholder="Search dishes..." />
+        <button id="cartBtn" class="primary">Cart (<span id="cartCount">0</span>)</button>
+        <button id="qrBtn">QR Code</button>
+        <button id="ordersBtn" style="display:none;">Orders</button>
+        <button id="adminBtn" style="display:none;">Admin</button>
+      </div>
+    </header>
+
+    <div class="cats" id="catsBar"></div>
+    <main class="grid" id="grid"></main>
+
+    <section class="panel" id="adminPanelView">
+      <h3>Shopkeeper Admin Panel</h3>
+      <form id="addProductForm" class="stack">
+        <input id="pName" placeholder="Dish name" required />
+        <input id="pPrice" type="number" placeholder="Price (INR)" required />
+        <input id="pCategory" placeholder="Category (e.g. Biryani)" required />
+        <input id="pImage" placeholder="Image URL (https://...)" />
+        <textarea id="pDesc" rows="2" placeholder="Short description"></textarea>
+        <button class="green" type="submit">Add Dish</button>
+      </form>
+      <div id="adminList" class="stack" style="margin-top:14px;"></div>
+    </section>
+  </div>
+
+  <div class="modal" id="cartModal">
+    <div class="modal-box">
+      <div class="row"><h3>Your Cart</h3><button onclick="closeModal('cartModal')">Close</button></div>
+      <div id="cartItems"></div>
+      <div class="row" style="margin-top:12px;">
+        <strong>Total: ₹<span id="cartTotal">0</span></strong>
+        <button class="green" onclick="orderOnWhatsApp()">Order on WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="qrModal">
+    <div class="modal-box">
+      <div class="row"><h3>Share Catalogue QR</h3><button onclick="closeModal('qrModal')">Close</button></div>
+      <div id="qrCanvasWrap"><img id="qrImg" alt="QR Code" width="220" height="220" /></div>
+      <p class="desc" id="qrLinkText"></p>
+    </div>
+  </div>
+
+  <div class="modal" id="zoomModal">
+    <div class="modal-box">
+      <div class="row"><h3>Dish Preview</h3><button onclick="closeModal('zoomModal')">Close</button></div>
+      <img id="zoomImg" style="width:100%;border-radius:8px;margin-top:10px;" alt="Preview" />
+    </div>
+  </div>
+
+  <div class="modal" id="loginModal">
+    <div class="modal-box">
+      <h3>Admin Login</h3>
+      <form id="loginForm" class="stack">
+        <input id="adminPass" type="password" placeholder="Enter admin password" required />
+        <button class="primary" type="submit">Unlock Admin</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const API_BASE = ""; // Future Cloudflare Worker URL
+    const params = new URLSearchParams(location.search);
+    const SHOP_ID = params.get("shop") || "babus-restaurant";
+    const IS_ADMIN_QR = params.get("admin") === "1";
+    const ADMIN_PASS = "babu123";
+    const WHATSAPP_NUMBER = "917889526711";
+
+    const SAMPLE_PRODUCTS = [
+      { id: 1, name: "Chicken Dum Biryani", price: 240, category: "Biryani", description: "Aromatic basmati rice slow-cooked with spiced chicken.", image: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=800&q=70" },
+      { id: 2, name: "Paneer Tikka", price: 190, category: "Starters", description: "Char-grilled cottage cheese cubes with mint chutney.", image: "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=800&q=70" },
+      { id: 3, name: "Butter Chicken", price: 280, category: "Curries", description: "Creamy tomato gravy with tender tandoori chicken.", image: "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=800&q=70" },
+      { id: 4, name: "Garlic Naan", price: 50, category: "Breads", description: "Crispy tandoori flatbread brushed with garlic butter.", image: "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=70" }
+    ];
+
+    const STORAGE_KEY = `babus_products_${SHOP_ID}`;
+    let products = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || SAMPLE_PRODUCTS;
+    let cart = [];
+    let selectedCat = "All";
+    let shopActive = true;
+    let adminAuthed = false;
+
+    function saveProducts() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+    function applyModeUI() {
+      const inactive = !shopActive && !IS_ADMIN_QR;
+      document.getElementById("inactiveScreen").style.display = inactive ? "block" : "none";
+      document.getElementById("appShell").style.display = inactive ? "none" : "block";
+      if (IS_ADMIN_QR) {
+        document.getElementById("grid").style.display = "none";
+        document.getElementById("catsBar").style.display = "none";
+        document.getElementById("searchInput").style.display = "none";
+        document.getElementById("cartBtn").style.display = "none";
+        document.getElementById("qrBtn").style.display = "none";
+        document.getElementById("adminBtn").style.display = "inline-block";
+        document.getElementById("ordersBtn").style.display = adminAuthed ? "inline-block" : "none";
+        document.getElementById("adminPanelView").style.display = adminAuthed ? "block" : "none";
+        if (!adminAuthed) openModal("loginModal");
+      } else {
+        document.getElementById("adminBtn").style.display = "none";
+        document.getElementById("ordersBtn").style.display = "none";
+        document.getElementById("adminPanelView").style.display = "none";
+      }
+    }
+
+    function renderCats() {
+      const cats = ["All", ...new Set(products.map(p => p.category))];
+      const bar = document.getElementById("catsBar");
+      bar.innerHTML = "";
+      cats.forEach(cat => {
+        const btn = document.createElement("button");
+        btn.className = "cat-btn" + (cat === selectedCat ? " active" : "");
+        btn.textContent = cat;
+        btn.onclick = () => { selectedCat = cat; renderCats(); renderGrid(); };
+        bar.appendChild(btn);
+      });
+    }
+
+    function renderGrid() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const filtered = products.filter(p =>
+        (selectedCat === "All" || p.category === selectedCat) &&
+        (!q || p.name.toLowerCase().includes(q) || (p.description || "").toLowerCase().includes(q))
+      );
+      const grid = document.getElementById("grid");
+      grid.innerHTML = filtered.map(p => `
+        <article class="card">
+          <img src="${p.image || "https://via.placeholder.com/600x400?text=Dish"}" alt="${p.name}" onclick="zoomPhoto('${p.image || ""}')" />
+          <div class="card-body">
+            <div class="row"><strong>${p.name}</strong><span class="price">₹${p.price}</span></div>
+            <p class="desc">${p.description || ""}</p>
+            <button class="primary" onclick="addToCart(${p.id})">Add to Cart</button>
+          </div>
+        </article>
+      `).join("") || `<p class="desc">No dishes found.</p>`;
+    }
+
+    function zoomPhoto(src) {
+      if (!src) return;
+      document.getElementById("zoomImg").src = src;
+      openModal("zoomModal");
+    }
+
+    function addToCart(id) {
+      const item = products.find(p => p.id === id);
+      if (!item) return;
+      const existing = cart.find(c => c.id === id);
+      if (existing) existing.qty += 1;
+      else cart.push({ ...item, qty: 1 });
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const count = cart.reduce((s, c) => s + c.qty, 0);
+      const total = cart.reduce((s, c) => s + c.qty * Number(c.price), 0);
+      document.getElementById("cartCount").textContent = count;
+      document.getElementById("cartTotal").textContent = total;
+      document.getElementById("cartItems").innerHTML = cart.map(c => `
+        <div class="item-row">
+          <div><strong>${c.name}</strong> × ${c.qty}</div>
+          <div>₹${c.qty * Number(c.price)}</div>
+        </div>
+      `).join("") || `<p class="desc">Cart is empty.</p>`;
+    }
+
+    function orderOnWhatsApp() {
+      if (!cart.length) return;
+      const lines = cart.map(c => `- ${c.name} x${c.qty} (₹${c.qty * Number(c.price)})`);
+      const total = cart.reduce((s, c) => s + c.qty * Number(c.price), 0);
+      const msg = encodeURIComponent(`Hello ${SHOP_ID}, I would like to order:\n${lines.join("\n")}\nTotal: ₹${total}`);
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank");
+    }
+
+    function renderAdminList() {
+      document.getElementById("adminList").innerHTML = products.map(p => `
+        <div class="item-row">
+          <div><strong>${p.name}</strong> — ₹${p.price} <span class="desc">(${p.category})</span></div>
+          <button onclick="deleteProduct(${p.id})">Delete</button>
+        </div>
+      `).join("");
+    }
+
+    function deleteProduct(id) {
+      products = products.filter(p => p.id !== id);
+      saveProducts();
+      renderCats();
+      renderGrid();
+      renderAdminList();
+    }
+
+    document.getElementById("addProductForm").addEventListener("submit", e => {
+      e.preventDefault();
+      products.unshift({
+        id: Date.now(),
+        name: document.getElementById("pName").value.trim(),
+        price: Number(document.getElementById("pPrice").value),
+        category: document.getElementById("pCategory").value.trim() || "General",
+        image: document.getElementById("pImage").value.trim(),
+        description: document.getElementById("pDesc").value.trim()
+      });
+      saveProducts();
+      e.target.reset();
+      renderCats();
+      renderGrid();
+      renderAdminList();
+    });
+
+    document.getElementById("loginForm").addEventListener("submit", e => {
+      e.preventDefault();
+      if (document.getElementById("adminPass").value === ADMIN_PASS) {
+        adminAuthed = true;
+        closeModal("loginModal");
+        applyModeUI();
+        renderAdminList();
+      } else {
+        alert("Wrong password");
+      }
+    });
+
+    document.getElementById("cartBtn").onclick = () => { updateCartUI(); openModal("cartModal"); };
+    document.getElementById("qrBtn").onclick = () => {
+      const shareUrl = `${location.origin}${location.pathname}?shop=${encodeURIComponent(SHOP_ID)}`;
+      document.getElementById("qrImg").src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(shareUrl)}`;
+      document.getElementById("qrLinkText").textContent = shareUrl;
+      openModal("qrModal");
+    };
+    document.getElementById("adminBtn").onclick = () => {
+      if (!adminAuthed) openModal("loginModal");
+      else {
+        const el = document.getElementById("adminPanelView");
+        el.style.display = el.style.display === "none" ? "block" : "none";
+      }
+    };
+    document.getElementById("searchInput").oninput = renderGrid;
+
+    applyModeUI();
+    renderCats();
+    renderGrid();
+    renderAdminList();
+  </script>
+</body>
+</html>
