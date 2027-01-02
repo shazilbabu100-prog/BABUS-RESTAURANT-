@@ -1,19 +1,378 @@
 <!doctype html>
-<html>
-<head><meta charset="utf-8"><title>Shop 1</title></head>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Shop 1 — Catalogue</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --card: #ffffff;
+      --pink: #9f2089;
+      --pink-dark: #7d156b;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --green: #16a34a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 84px;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand { font-weight: 800; font-size: 18px; color: var(--pink); }
+    .pill {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #ecfdf5;
+      color: var(--green);
+      font-weight: 700;
+    }
+    .search-wrap { padding: 12px 16px 4px; max-width: 1060px; margin: 0 auto; }
+    .search-wrap input {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      background: #fff;
+    }
+    .grid {
+      max-width: 1060px;
+      margin: 10px auto;
+      padding: 0 12px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (min-width: 720px) {
+      .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .thumb {
+      height: 120px;
+      background: linear-gradient(135deg, #fdf2f8, #eef2ff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 42px;
+    }
+    .body { padding: 10px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .title { font-size: 14px; font-weight: 700; line-height: 1.25; }
+    .cat { font-size: 11px; color: var(--muted); }
+    .price-row { display: flex; align-items: baseline; gap: 6px; }
+    .price { font-size: 16px; font-weight: 800; }
+    .mrp { font-size: 12px; color: var(--muted); text-decoration: line-through; }
+    .tag { font-size: 11px; color: var(--green); font-weight: 700; }
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 6px;
+    }
+    button {
+      border: 0;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-add { background: var(--pink); color: #fff; }
+    .btn-add:hover { background: var(--pink-dark); }
+    .btn-wa { background: #dcfce7; color: #14532d; }
+
+    .cart-bar {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 30;
+    }
+    .cart-bar .btn-open {
+      background: var(--pink);
+      color: #fff;
+      padding: 10px 16px;
+      font-size: 13px;
+    }
+
+    .closed-box {
+      max-width: 520px;
+      margin: 48px auto;
+      background: #fff;
+      border: 1px solid #fecaca;
+      border-radius: 14px;
+      padding: 24px;
+      text-align: center;
+    }
+    .closed-box h2 { margin: 0 0 8px; color: #b91c1c; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 540px;
+      background: #fff;
+      border-radius: 16px 16px 0 0;
+      padding: 18px;
+      max-height: 82vh;
+      overflow: auto;
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 8px;
+    }
+    .qty-btns { display: flex; align-items: center; gap: 6px; }
+    .qty-btns button { padding: 4px 9px; background: #f3f4f6; color: #111; }
+    .btn-wa-order {
+      width: 100%;
+      margin-top: 12px;
+      padding: 12px;
+      font-size: 14px;
+      background: #16a34a;
+      color: #fff;
+    }
+    .btn-close-modal { background: #f3f4f6; color: #111; padding: 6px 12px; }
+  </style>
+</head>
 <body>
-  <h1>Shop 1</h1>
-  <div id="box">Loading...</div>
+  <header>
+    <div class="brand">Shop 1 — Meesho Style</div>
+    <span id="status-pill" class="pill">Checking...</span>
+  </header>
+
+  <div id="app">
+    <div class="search-wrap">
+      <input id="search" type="search" placeholder="Search 10 products (e.g. Chai, Samosa, Combo...)" />
+    </div>
+    <div id="grid" class="grid"></div>
+  </div>
+
+  <div class="cart-bar">
+    <div>
+      <div id="cart-summary" style="font-weight:800;font-size:14px;">Cart: 0 items • ₹0</div>
+      <div style="font-size:11px;color:var(--muted);">Free Delivery • WhatsApp Order</div>
+    </div>
+    <button class="btn-open" onclick="openCart()">View Cart</button>
+  </div>
+
+  <div id="cart-modal" class="modal-backdrop" onclick="if(event.target===this)closeCart()">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 style="margin:0;">Your Cart</h3>
+        <button class="btn-close-modal" onclick="closeCart()">Close</button>
+      </div>
+      <div id="cart-items"></div>
+      <div id="cart-total" style="font-weight:800;font-size:16px;margin-top:12px;">Total: ₹0</div>
+      <button class="btn-wa-order" onclick="orderOnWhatsApp()">Order on WhatsApp</button>
+    </div>
+  </div>
+
   <script>
-    fetch("https://shopcontroller.ufumer100.workers.dev/api/shop?slug=shop1")
-      .then(r => r.json())
-      .then(d => {
-        if (d.active === false) {
-          box.innerHTML = "<b>Shop 1 band hai</b>";
-        } else {
-          box.innerHTML = "<p>Chai - ₹20</p><p>Samosa - ₹15</p>";
-        }
+    const API_URL = "https://shopcontroller.ufumer100.workers.dev/api/shop?slug=shop1";
+    const WHATSAPP_NUMBER = "919999999999"; // Apna WhatsApp number daalein (country code ke saath)
+
+    const PRODUCTS = [
+      { id: 1,  name: "Masala Chai Pack",      cat: "Beverages", price: 120, mrp: 160, emoji: "☕" },
+      { id: 2,  name: "Crispy Samosa (4 pcs)", cat: "Snacks",    price: 80,  mrp: 110, emoji: "🥟" },
+      { id: 3,  name: "Paneer Roll Combo",     cat: "Meals",     price: 150, mrp: 200, emoji: "🌯" },
+      { id: 4,  name: "Butter Bun Maska",      cat: "Bakery",    price: 60,  mrp: 85,  emoji: "🥐" },
+      { id: 5,  name: "Cold Coffee Bottle",    cat: "Beverages", price: 95,  mrp: 130, emoji: "🥤" },
+      { id: 6,  name: "Veg Club Sandwich",     cat: "Snacks",    price: 110, mrp: 150, emoji: "🥪" },
+      { id: 7,  name: "Gulab Jamun Box",       cat: "Sweets",    price: 180, mrp: 230, emoji: "🍮" },
+      { id: 8,  name: "Peri Peri Fries",       cat: "Snacks",    price: 90,  mrp: 125, emoji: "🍟" },
+      { id: 9,  name: "Family Feast Box",      cat: "Combos",    price: 399, mrp: 520, emoji: "🍱" },
+      { id: 10, name: "Rose Badam Milk",       cat: "Beverages", price: 75,  mrp: 100, emoji: "🥛" }
+    ];
+
+    let cart = JSON.parse(localStorage.getItem("shop1_cart") || "{}");
+
+    function saveCart() {
+      localStorage.setItem("shop1_cart", JSON.stringify(cart));
+      renderCartBar();
+    }
+
+    function addToCart(id) {
+      cart[id] = (cart[id] || 0) + 1;
+      saveCart();
+      renderCartModal();
+    }
+
+    function changeQty(id, delta) {
+      const next = (cart[id] || 0) + delta;
+      if (next <= 0) delete cart[id];
+      else cart[id] = next;
+      saveCart();
+      renderCartModal();
+    }
+
+    function shareProduct(p) {
+      const text = encodeURIComponent(
+        `Check out *${p.name}* on Shop 1 for *₹${p.price}* (MRP ₹${p.mrp})!\nLink: ${location.href}`
+      );
+      window.open(`https://wa.me/?text=${text}`, "_blank");
+    }
+
+    function orderOnWhatsApp() {
+      const entries = Object.entries(cart);
+      if (!entries.length) return alert("Cart khaali hai!");
+      let total = 0;
+      const lines = entries.map(([id, qty]) => {
+        const p = PRODUCTS.find(x => x.id === Number(id));
+        const sub = p.price * qty;
+        total += sub;
+        return `• ${p.name} x${qty} = ₹${sub}`;
       });
+      const msg = encodeURIComponent(
+        `Namaste! Shop 1 Order:\n${lines.join("\n")}\n\nTotal: ₹${total}`
+      );
+      const base = WHATSAPP_NUMBER ? `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}` : `https://wa.me/?text=${msg}`;
+      window.open(base, "_blank");
+    }
+
+    function renderCartBar() {
+      let count = 0, total = 0;
+      for (const [id, qty] of Object.entries(cart)) {
+        const p = PRODUCTS.find(x => x.id === Number(id));
+        if (p) { count += qty; total += p.price * qty; }
+      }
+      document.getElementById("cart-summary").textContent = `Cart: ${count} items • ₹${total}`;
+    }
+
+    function renderCartModal() {
+      const box = document.getElementById("cart-items");
+      const entries = Object.entries(cart);
+      if (!entries.length) {
+        box.innerHTML = "<p style='color:var(--muted)'>Cart mein koi item nahi hai.</p>";
+        document.getElementById("cart-total").textContent = "Total: ₹0";
+        return;
+      }
+      let total = 0;
+      box.innerHTML = entries.map(([id, qty]) => {
+        const p = PRODUCTS.find(x => x.id === Number(id));
+        const sub = p.price * qty;
+        total += sub;
+        return `
+          <div class="cart-item">
+            <div>
+              <div style="font-weight:700;font-size:14px;">${p.emoji} ${p.name}</div>
+              <div style="font-size:12px;color:var(--muted);">₹${p.price} each • Subtotal ₹${sub}</div>
+            </div>
+            <div class="qty-btns">
+              <button onclick="changeQty(${p.id}, -1)">-</button>
+              <span>${qty}</span>
+              <button onclick="changeQty(${p.id}, 1)">+</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+      document.getElementById("cart-total").textContent = `Total: ₹${total}`;
+    }
+
+    function openCart() {
+      renderCartModal();
+      document.getElementById("cart-modal").classList.add("open");
+    }
+    function closeCart() {
+      document.getElementById("cart-modal").classList.remove("open");
+    }
+
+    function renderProducts(filter = "") {
+      const q = filter.trim().toLowerCase();
+      const list = PRODUCTS.filter(p =>
+        p.name.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q)
+      );
+      document.getElementById("grid").innerHTML = list.map(p => {
+        const off = Math.round(((p.mrp - p.price) / p.mrp) * 100);
+        return `
+          <div class="card">
+            <div class="thumb">${p.emoji}</div>
+            <div class="body">
+              <div class="cat">${p.cat}</div>
+              <div class="title">${p.name}</div>
+              <div class="price-row">
+                <span class="price">₹${p.price}</span>
+                <span class="mrp">₹${p.mrp}</span>
+              </div>
+              <div class="tag">${off}% off • Free Delivery</div>
+              <div class="actions">
+                <button class="btn-add" onclick="addToCart(${p.id})">Add to Cart</button>
+                <button class="btn-wa" onclick='shareProduct(${JSON.stringify(p)})'>WA</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function checkStatus() {
+      const pill = document.getElementById("status-pill");
+      try {
+        const res = await fetch(API_URL);
+        const data = await res.json();
+        if (data && data.active === false) {
+          pill.textContent = "CLOSED";
+          pill.style.background = "#fef2f2";
+          pill.style.color = "#b91c1c";
+          document.getElementById("app").innerHTML = `
+            <div class="closed-box">
+              <h2>Shop 1 abhi band hai</h2>
+              <p>Cloudflare se shop inactive hai. Thodi der baad try karein.</p>
+            </div>
+          `;
+          document.querySelector(".cart-bar").style.display = "none";
+          return;
+        }
+        pill.textContent = "OPEN";
+      } catch (e) {
+        pill.textContent = "ONLINE";
+      }
+    }
+
+    document.getElementById("search").addEventListener("input", e => renderProducts(e.target.value));
+    renderProducts();
+    renderCartBar();
+    checkStatus();
   </script>
 </body>
 </html>
